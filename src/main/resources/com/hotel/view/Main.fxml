@@ -18,7 +18,7 @@
             <VBox styleClass="sidebar-header" alignment="CENTER">
                 <padding><Insets top="30" right="20" bottom="30" left="20"/></padding>
                 <Label text="🏨" style="-fx-font-size: 32;"/>
-                <Label text="HotelPro" styleClass="brand-name"/>
+                <Label text="MalibuHotel" styleClass="brand-name"/>
                 <Label text="Management System" styleClass="brand-sub"/>
             </VBox>
 
