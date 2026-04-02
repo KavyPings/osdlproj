@@ -1,0 +1,222 @@
+╔══════════════════════════════════════════════════════════════╗
+║          HOTEL MANAGEMENT SYSTEM — TASK CHECKLIST           ║
+║              JavaFX Desktop Application (MVC)               ║
+╚══════════════════════════════════════════════════════════════╝
+
+Project: Hotel Management System
+Tech Stack: Java 17 + JavaFX 17 + Maven + CSS
+Architecture: MVC (Model-View-Controller)
+Storage: CSV file-based (data/ directory)
+
+──────────────────────────────────────────────────────────────
+ PHASE 1: PROJECT SETUP
+──────────────────────────────────────────────────────────────
+ [DONE] Create Maven project structure
+ [DONE] Configure pom.xml with JavaFX 17 dependencies
+ [DONE] Add javafx-controls dependency
+ [DONE] Add javafx-fxml dependency
+ [DONE] Add javafx-maven-plugin for `mvn javafx:run`
+ [DONE] Create Main.java application entry point
+ [DONE] Set up CSS linking in Main.java
+
+──────────────────────────────────────────────────────────────
+ PHASE 2: MODEL LAYER
+──────────────────────────────────────────────────────────────
+ [DONE] Create Room.java
+        - Fields: roomNumber, type, pricePerDay, available
+        - toCSV() and fromCSV() methods
+        - getAvailabilityStatus() for TableView display
+
+ [DONE] Create Customer.java
+        - Fields: name, contactNumber, roomNumber
+        - toCSV() and fromCSV() methods
+
+ [DONE] Create Booking.java
+        - Fields: bookingId, customerName, contactNumber,
+                  roomNumber, checkInDate, checkOutDate, status
+        - LocalDate handling (yyyy-MM-dd format)
+        - getDaysStayed() calculation
+
+ [DONE] Create Bill.java
+        - Fields: billId, customerName, contactNumber,
+                  roomNumber, roomType, pricePerDay,
+                  daysStayed, totalAmount, checkInDate, checkOutDate
+        - toCSV() and fromCSV() methods
+
+──────────────────────────────────────────────────────────────
+ PHASE 3: UTILITY LAYER
+──────────────────────────────────────────────────────────────
+ [DONE] Create FileHandler.java
+        - initialize() — creates data/ directory + empty CSVs
+        - loadRooms() / saveRooms()
+        - loadCustomers() / saveCustomers()
+        - loadBookings() / saveBookings()
+        - loadBills() / saveBills()
+
+ [DONE] Create Validator.java
+        - isNonEmpty()
+        - isValidRoomNumber()
+        - isValidPrice()
+        - isValidName()
+        - isValidContact() (10 digits)
+        - isValidRoomType()
+        - isCheckOutAfterCheckIn()
+
+──────────────────────────────────────────────────────────────
+ PHASE 4: CONTROLLER LAYER
+──────────────────────────────────────────────────────────────
+ [DONE] Create MainController.java
+        - Sidebar navigation (Dashboard/Rooms/Customers/
+          Bookings/Billing)
+        - Dynamic FXML screen loading into StackPane
+        - Active button highlighting
+
+ [DONE] Create DashboardController.java
+        - KPI cards: Total Rooms, Available Rooms,
+          Active Bookings, Total Customers
+        - Recent bookings TableView (all bookings)
+
+ [DONE] Create RoomController.java
+        - Add room with input validation
+        - Unique room number check
+        - TableView with all rooms
+        - Filter: All / Available Only / Occupied Only
+        - Color-coded availability (green/red)
+
+ [DONE] Create CustomerController.java
+        - View all customers in TableView
+        - Search by name, room, or contact
+        - Customers added automatically via booking
+
+ [DONE] Create BookingController.java
+        - Book room via form + button click
+        - ComboBox populated with available rooms only
+        - DatePicker for check-in / check-out
+        - Double-booking prevention
+        - Creates Customer record on booking
+        - Marks room as unavailable after booking
+        - Right-panel table of available rooms
+
+ [DONE] Create BillingController.java
+        - ComboBox of active bookings
+        - Auto-generate invoice preview on selection
+        - Bill calculation: pricePerDay × daysStayed
+        - Invoice card: customer, room, dates, total
+        - Checkout: save bill, complete booking, free room
+        - Confirmation dialog before checkout
+
+──────────────────────────────────────────────────────────────
+ PHASE 5: VIEW LAYER (FXML)
+──────────────────────────────────────────────────────────────
+ [DONE] Create Main.fxml
+        - BorderPane root layout
+        - Dark sidebar (VBox) with nav buttons
+        - Center StackPane for dynamic content
+        - Hotel branding header + footer
+
+ [DONE] Create Dashboard.fxml
+        - 4 KPI cards (HBox row)
+        - Each card: icon + title + big number + subtitle
+        - Recent bookings TableView (6 columns)
+
+ [DONE] Create Rooms.fxml
+        - Add Room form (GridPane): room number, type, price
+        - Add Room + Clear buttons
+        - Status label for feedback
+        - Rooms TableView with filter ComboBox
+
+ [DONE] Create Customers.fxml
+        - Search bar (TextField + buttons)
+        - Customer TableView (name, contact, room)
+        - Info label showing total count
+
+ [DONE] Create Booking.fxml
+        - Left: booking form (name, contact, room
+          ComboBox, DatePicker check-in/out, Book Now button)
+        - Right: available rooms TableView
+        - Auto-populate room from table click
+
+ [DONE] Create Billing.fxml
+        - Active booking ComboBox selector
+        - Invoice preview card (guest details + room details)
+        - Large total amount display
+        - Confirm Checkout button (green)
+
+──────────────────────────────────────────────────────────────
+ PHASE 6: STYLING
+──────────────────────────────────────────────────────────────
+ [DONE] Create styles.css
+        - Dark sidebar: #1E1E2F
+        - Content background: #F5F7FA
+        - Purple accent buttons: #6C5CE7
+        - Green success: #00B894
+        - Yellow/amber: #FDCB6E
+        - White cards with rounded corners + shadows
+        - 4 KPI card variants (white, green, purple, yellow)
+        - Invoice card styling
+        - Styled TableView (purple headers, alt rows)
+        - Form input focus effects
+        - Nav button hover + active states
+        - Primary, secondary, checkout button styles
+        - Custom scrollbar styling
+
+──────────────────────────────────────────────────────────────
+ PHASE 7: DATA STORAGE
+──────────────────────────────────────────────────────────────
+ [DONE] CSV-based persistent storage
+ [DONE] data/rooms.csv
+ [DONE] data/customers.csv
+ [DONE] data/bookings.csv
+ [DONE] data/bills.csv
+ [DONE] Auto-create data/ directory on first run
+
+──────────────────────────────────────────────────────────────
+ FUNCTIONAL REQUIREMENTS STATUS
+──────────────────────────────────────────────────────────────
+ [DONE] Room Management — Add rooms                    (PRD 4.1)
+ [DONE] Room Management — View all rooms               (PRD 4.1)
+ [DONE] Room Management — Filter available rooms       (PRD 4.1)
+ [DONE] Room Management — Unique room number check     (PRD 4.1)
+ [DONE] Room Management — Positive price validation    (PRD 4.1)
+ [DONE] Room Management — Predefined room types        (PRD 4.1)
+ [DONE] Customer Management — Capture customer details (PRD 4.2)
+ [DONE] Customer Management — Link to room             (PRD 4.2)
+ [DONE] Customer Management — Display records          (PRD 4.2)
+ [DONE] Booking — Book via button click                (PRD 4.3)
+ [DONE] Booking — Prevent double booking               (PRD 4.3)
+ [DONE] Checkout — Release room                        (PRD 4.3)
+ [DONE] Checkout — Update availability                 (PRD 4.3)
+ [DONE] Billing — Generate bill at checkout            (PRD 4.4)
+ [DONE] Billing — Calculate total (price × days)       (PRD 4.4)
+ [DONE] Billing — Display customer + room + duration   (PRD 4.4)
+ [DONE] GUI — Label, TextField, Button, ComboBox       (PRD 5.1)
+ [DONE] GUI — TableView, Alert Dialogs                 (PRD 5.1)
+ [DONE] GUI — GridPane forms                           (PRD 5.2)
+ [DONE] GUI — VBox/HBox navigation and layout          (PRD 5.2)
+ [DONE] GUI — Multiple scenes (5 screens)              (PRD 5.2)
+ [DONE] GUI — FXML-based layouts                       (PRD 5.3)
+ [DONE] GUI — CSS styling + themes                     (PRD 5.4)
+ [DONE] GUI — Success/error feedback messages          (PRD 5.4)
+ [DONE] Data — File-based storage (CSV)                (PRD 6.1)
+ [DONE] Data — Persistent across restarts              (PRD 6.1)
+ [DONE] Architecture — MVC pattern                     (PRD 7.3)
+ [DONE] Architecture — Event handling                  (PRD 7.3)
+ [DONE] Architecture — Exception handling              (PRD 7.3)
+ [DONE] Architecture — Input validation                (PRD 7.3)
+
+──────────────────────────────────────────────────────────────
+ HOW TO RUN
+──────────────────────────────────────────────────────────────
+ Prerequisites: JDK 17+ installed, Maven installed
+
+ 1. Open terminal in project root directory:
+    cd c:\Users\Kavy Khilrani\Desktop\CODES\osdl
+
+ 2. Compile and run:
+    mvn javafx:run
+
+ 3. On first run, a data/ folder is auto-created.
+
+──────────────────────────────────────────────────────────────
+ PROJECT STATUS: ✅ COMPLETE
+──────────────────────────────────────────────────────────────

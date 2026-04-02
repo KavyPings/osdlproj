@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.RoomController"
+      styleClass="screen-container" spacing="24">
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <!-- ── Page Title ── -->
+    <VBox spacing="4">
+        <Label text="Room Management" styleClass="page-title"/>
+        <Label text="Add and manage hotel rooms, and checkout guests" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- ── Add Room Form Card ── -->
+    <VBox styleClass="card" spacing="16">
+        <Label text="➕  Add New Room" styleClass="section-title"/>
+
+        <GridPane hgap="20" vgap="14">
+            <!-- Row 0: Room Number -->
+            <Label text="Room Number" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfRoomNumber" promptText="e.g. 101"
+                       styleClass="form-input"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="220"/>
+
+            <!-- Row 1: Room Type -->
+            <Label text="Room Type" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cbRoomType" promptText="Select Type"
+                      styleClass="form-combo"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="220"/>
+
+            <!-- Row 2: Price per Day -->
+            <Label text="Price / Day (₹)" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="tfPrice" promptText="e.g. 1500"
+                       styleClass="form-input"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="220"/>
+
+            <!-- Row 3: Buttons -->
+            <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Button text="Add Room" styleClass="btn-primary" onAction="#addRoom"/>
+                <Button text="Clear" styleClass="btn-secondary" onAction="#clearForm"/>
+            </HBox>
+
+            <!-- Row 4: Status label -->
+            <Label fx:id="lblStatus" text="" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        </GridPane>
+    </VBox>
+
+    <!-- ── Rooms Table Card ── -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="12">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="🛏  All Rooms" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Filter:" styleClass="form-label"/>
+            <ComboBox fx:id="cbFilter" prefWidth="160" styleClass="form-combo" onAction="#applyFilter"/>
+        </HBox>
+
+        <TableView fx:id="roomTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
+            <columns>
+                <TableColumn fx:id="colRoomNumber"   text="Room No."     prefWidth="100"/>
+                <TableColumn fx:id="colType"         text="Type"         prefWidth="120"/>
+                <TableColumn fx:id="colPrice"        text="Price/Day (₹)" prefWidth="120"/>
+                <TableColumn fx:id="colAvailability" text="Status"       prefWidth="120"/>
+                <TableColumn fx:id="colAction"       text="Action"       prefWidth="140"/>
+            </columns>
+            <placeholder>
+                <Label text="No rooms added yet. Use the form above to add rooms." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

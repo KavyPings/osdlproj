@@ -1,0 +1,152 @@
+⚙️ Tech Stack Document
+🏨 Hotel Management System (Simple & Practical)
+🧱 1. Core Technologies
+☕ Programming Language
+Java
+Role:
+Application logic
+Data handling
+Event handling
+🖥️ UI Framework
+JavaFX
+Role:
+GUI creation
+Scene management
+Controls (TableView, Button, TextField, etc.)
+📦 Build Tool
+Maven
+Role:
+Dependency management
+Project structure
+Build automation
+🎨 Styling
+CSS
+Role:
+UI styling
+Themes (cards, sidebar, buttons)
+Clean dashboard look
+🗂️ 2. Project Architecture
+Pattern: MVC (Model–View–Controller)
+Model      → Data (Room, Customer, Booking, Bill)
+View       → JavaFX UI (FXML / Scenes)
+Controller → Handles user actions & logic
+📁 3. Folder Structure
+/hotel-management-system
+│── /src/main/java
+│     ├── model
+│     │     ├── Room.java
+│     │     ├── Customer.java
+│     │     ├── Booking.java
+│     │     └── Bill.java
+│     │
+│     ├── controller
+│     │     ├── DashboardController.java
+│     │     ├── RoomController.java
+│     │     ├── BookingController.java
+│     │     └── BillingController.java
+│     │
+│     ├── utils
+│     │     ├── FileHandler.java
+│     │     └── Validator.java
+│     │
+│     └── Main.java
+│
+│── /src/main/resources
+│     ├── /view (FXML files)
+│     ├── /styles (CSS)
+│
+│── pom.xml
+🧩 4. UI Components Mapping (JavaFX)
+Feature	JavaFX Component
+Forms	GridPane
+Sidebar	VBox
+Topbar	HBox
+Tables	TableView
+Buttons	Button
+Dropdown	ComboBox
+Alerts	Alert
+💾 5. Data Storage (Simple & Allowed)
+
+Since you want minimal tools:
+
+Option 1: File-Based Storage ✅ (Recommended)
+Use:
+.txt / .csv
+Store:
+Rooms
+Customers
+Bookings
+
+👉 Managed via FileHandler.java
+
+Option 2: (Optional Basic JDBC)
+Only if required
+No frameworks (just plain JDBC)
+🎨 6. Styling System (CSS)
+Example Design Approach:
+Sidebar → dark theme
+Cards → white + shadow
+Buttons → purple accent
+.root {
+    -fx-background-color: #F5F7FA;
+}
+
+.sidebar {
+    -fx-background-color: #1E1E2F;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+}
+
+.button {
+    -fx-background-color: #6C5CE7;
+    -fx-text-fill: white;
+}
+🔄 7. Application Flow
+Start App
+   ↓
+Dashboard
+   ↓
+Rooms / Customers / Booking
+   ↓
+Billing
+   ↓
+Checkout
+⚙️ 8. Maven Dependencies (Minimal)
+<dependencies>
+    <!-- JavaFX Controls -->
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-controls</artifactId>
+        <version>17</version>
+    </dependency>
+
+    <!-- JavaFX FXML -->
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-fxml</artifactId>
+        <version>17</version>
+    </dependency>
+</dependencies>
+🧠 9. Key Design Decisions (Why This Stack Works)
+No overengineering ✅
+Fully offline desktop app ✅
+Easy to debug & demo (perfect for viva/project) ✅
+Matches syllabus (Java + JavaFX + Maven) ✅
+🚀 10. What This Stack Supports
+
+✔ Room Management
+✔ Customer Management
+✔ Booking System
+✔ Checkout
+✔ Billing
+✔ Styled UI (Dribbble-like)
+✔ Persistent storage
+
+❌ What We Intentionally Avoided
+Spring Boot ❌
+REST APIs ❌
+External frameworks ❌
+Complex DB setups ❌

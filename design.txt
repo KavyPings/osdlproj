@@ -1,0 +1,185 @@
+Design Specification
+AI-Powered Hotel Management System Dashboard
+
+Inspired by: Dribbble AI Hotel Dashboard
+
+🖼️ Design Inspiration
+4
+
+This design follows a modern SaaS dashboard style:
+
+Clean white content area
+Dark/light sidebar navigation
+Data-heavy dashboard with cards, charts, and tables
+Focus on analytics + operations in one screen
+
+Dashboards like these help managers make data-driven decisions quickly
+
+🧱 1. Overall Layout Structure
+---------------------------------------------------------
+| Sidebar | Top Navbar                                  |
+|         ----------------------------------------------|
+|         | KPI Cards (Revenue, Bookings, Occupancy)    |
+|         ----------------------------------------------|
+|         | Charts (Bookings, Revenue Trends)           |
+|         ----------------------------------------------|
+|         | Room Status Table / Booking List            |
+---------------------------------------------------------
+🎯 2. Design System
+🎨 Color Palette
+Primary: #6C5CE7 (Purple / AI feel)
+Secondary: #00B894 (Success / bookings)
+Accent: #FDCB6E (Alerts / highlights)
+Background: #F5F7FA (Light grey)
+Sidebar: #1E1E2F (Dark)
+🔤 Typography
+Font: Inter / Poppins
+Headings: Bold
+Body: Regular
+Data Numbers: Semi-bold (important for dashboards)
+🧩 Components Style
+Cards: Rounded corners (12–16px)
+Shadows: Soft elevation
+Icons: Minimal (outline-based)
+Buttons: Rounded + subtle hover animation
+🧭 3. Navigation Design
+📌 Sidebar Menu
+🏨 Dashboard
+🛏 Rooms
+👤 Customers
+📅 Bookings
+💰 Billing
+📊 Analytics
+⚙ Settings
+Behavior:
+Active item → highlighted (purple)
+Hover → slight glow
+Collapsible sidebar (important for desktop apps)
+🔝 Top Navbar
+
+Contains:
+
+Search bar 🔍
+Notifications 🔔
+Profile avatar 👤
+📊 4. Dashboard Screen Design
+📦 KPI Cards (Top Section)
+4
+Cards:
+Total Revenue
+Total Bookings
+Occupancy Rate
+Available Rooms
+Design:
+Icon + Title + Big Number
+Small trend indicator (+12%)
+Color-coded
+📈 Charts Section
+4
+Charts:
+Line chart → bookings over time
+Bar chart → revenue
+Pie chart → room type distribution
+🛏 Room Status Panel
+Visual Representation:
+Grid of rooms (like tiles)
+Color-coded:
+🟢 Available
+🔴 Occupied
+🟡 Cleaning
+📋 Booking Table
+
+Columns:
+
+Customer Name
+Room Number
+Check-in Date
+Check-out Date
+Status
+Features:
+Sorting
+Filtering
+Action buttons (Checkout / Edit)
+🧾 5. Booking Screen
+Layout:
+Left: Form
+Right: Available rooms list
+Form Fields:
+Name
+Contact
+Room selection (dropdown)
+Dates
+Buttons:
+Book Now
+Clear
+💰 6. Billing Screen
+Layout:
+Invoice preview card
+Fields:
+Customer name
+Room details
+Days stayed
+Price/day
+Total amount
+Features:
+Generate bill
+Print / Export
+🧠 7. AI Features (from design inspiration)
+Smart Insights Panel:
+“Peak booking hours detected”
+“Room 203 underperforming”
+“Suggest price increase for Deluxe rooms”
+AI UI Element:
+Floating assistant button 🤖
+🧩 8. JavaFX Mapping (VERY IMPORTANT)
+UI Element	JavaFX Component
+Sidebar	VBox
+Navbar	HBox
+Cards	VBox + CSS
+Tables	TableView
+Forms	GridPane
+Charts	LineChart, BarChart
+Buttons	Button
+Dropdown	ComboBox
+🎨 9. Scene Builder Structure
+FXML Breakdown:
+Main.fxml
+ ├── Sidebar.fxml
+ ├── Dashboard.fxml
+ ├── Rooms.fxml
+ ├── Booking.fxml
+ ├── Billing.fxml
+✨ 10. Styling (CSS Example)
+.root {
+    -fx-font-family: "Poppins";
+    -fx-background-color: #F5F7FA;
+}
+
+.sidebar {
+    -fx-background-color: #1E1E2F;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+}
+
+.button {
+    -fx-background-color: #6C5CE7;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+}
+🔄 11. User Experience Flow
+Login → Dashboard
+View analytics
+Add room / customer
+Book room
+Generate bill
+Checkout
+🚀 12. What Makes This Design “Dribbble-Level”
+Clean spacing (lots of whitespace)
+Data-first UI
+Soft shadows + rounded UI
+Minimal but premium look
+Dashboard + operations combined

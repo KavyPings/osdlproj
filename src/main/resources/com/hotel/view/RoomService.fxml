@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.ServiceController"
+      spacing="20" styleClass="content-pane">
+      
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="🛎" style="-fx-font-size: 32;"/>
+        <VBox>
+            <Label text="Room Service" styleClass="header-label"/>
+            <Label text="Manage Cleaning and Maintenance Requests" styleClass="sub-header-label"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Main Content Area: Form (Left) & Table (Right) -->
+    <HBox spacing="30" VBox.vgrow="ALWAYS">
+        
+        <!-- Form Section -->
+        <VBox spacing="15" prefWidth="300" styleClass="form-card">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="New Service Request" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            
+            <VBox spacing="5">
+                <Label text="Select Room Number"/>
+                <ComboBox fx:id="cbRoomNumber" promptText="Select Room" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Service Type"/>
+                <ComboBox fx:id="cbServiceType" promptText="Select Type" maxWidth="Infinity"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <HBox spacing="10">
+                <Button text="Clear" styleClass="btn-secondary" onAction="#clearForm" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Add Task" styleClass="btn-primary" onAction="#addTask" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Label fx:id="lblStatus" wrapText="true" style="-fx-font-weight: bold;"/>
+        </VBox>
+
+        <!-- Table Section -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Task Dashboard" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            <TableView fx:id="taskTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRoomNumber" text="Room Number" prefWidth="120"/>
+                    <TableColumn fx:id="colTaskType" text="Task Type" prefWidth="150"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="150"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </HBox>
+
+</VBox>

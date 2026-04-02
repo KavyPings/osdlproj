@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hotel.controller.MainController"
+            prefWidth="1200" prefHeight="750"
+            styleClass="root-pane">
+
+    <!-- ══════════════════════════════ SIDEBAR ══════════════════════════════ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
+            <padding><Insets top="0" right="0" bottom="20" left="0"/></padding>
+
+            <!-- Hotel branding header -->
+            <VBox styleClass="sidebar-header" alignment="CENTER">
+                <padding><Insets top="30" right="20" bottom="30" left="20"/></padding>
+                <Label text="🏨" style="-fx-font-size: 32;"/>
+                <Label text="HotelPro" styleClass="brand-name"/>
+                <Label text="Management System" styleClass="brand-sub"/>
+            </VBox>
+
+            <!-- Navigation buttons -->
+            <VBox spacing="4" style="-fx-padding: 10 12 10 12;">
+                <Button fx:id="btnDashboard"    text="🏠  Dashboard"
+                        maxWidth="Infinity" styleClass="nav-button"
+                        onAction="#showDashboard"/>
+                <Button fx:id="btnRooms"        text="🛏  Rooms"
+                        maxWidth="Infinity" styleClass="nav-button"
+                        onAction="#showRooms"/>
+                <Button fx:id="btnBookings"     text="📅  Bookings"
+                        maxWidth="Infinity" styleClass="nav-button"
+                        onAction="#showBookings"/>
+                <Button fx:id="btnService"      text="🛎  Room Service"
+                        maxWidth="Infinity" styleClass="nav-button"
+                        onAction="#showService"/>
+            </VBox>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Footer -->
+            <VBox alignment="CENTER">
+                <padding><Insets top="0" right="15" bottom="15" left="15"/></padding>
+                <Label text="v1.0.1  •  Light Theme" styleClass="sidebar-footer"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ════════════════════════════ CONTENT AREA ════════════════════════════ -->
+    <center>
+        <!-- Child screens (Dashboard, Rooms, etc.) are loaded dynamically here -->
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>

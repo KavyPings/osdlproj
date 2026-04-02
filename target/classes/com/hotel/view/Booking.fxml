@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.BookingController"
+      styleClass="screen-container" spacing="24">
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <!-- ── Page Title ── -->
+    <VBox spacing="4">
+        <Label text="Booking" styleClass="page-title"/>
+        <Label text="Reserve a room for a guest. Select check-in and check-out dates." styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- ── Two-column layout: Form (left) + Available Rooms (right) ── -->
+    <HBox spacing="24" VBox.vgrow="ALWAYS">
+
+        <!-- ── LEFT: Booking Form ── -->
+        <VBox styleClass="card" spacing="18" prefWidth="480">
+            <Label text="📝  New Booking" styleClass="section-title"/>
+
+            <GridPane hgap="16" vgap="14">
+                <!-- Customer Name -->
+                <Label text="Customer Name" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="tfCustomerName" promptText="Full name"
+                           styleClass="form-input" prefWidth="250"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <!-- Contact Number -->
+                <Label text="Contact No." styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="tfContactNumber" promptText="10-digit number"
+                           styleClass="form-input" prefWidth="250"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <!-- Room Selection -->
+                <Label text="Select Room" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="cbRoom" promptText="Choose available room"
+                          styleClass="form-combo" prefWidth="250"
+                          GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <!-- Check-in Date -->
+                <Label text="Check-in Date" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <DatePicker fx:id="dpCheckIn" promptText="Select check-in"
+                            styleClass="form-input" prefWidth="250" style="-fx-padding: 0;"
+                            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <!-- Check-out Date -->
+                <Label text="Check-out Date" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <DatePicker fx:id="dpCheckOut" promptText="Select check-out"
+                            styleClass="form-input" prefWidth="250" style="-fx-padding: 0;"
+                            GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <!-- Buttons -->
+                <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                    <Button text="🎟  Book Now" styleClass="btn-primary" onAction="#bookRoom"
+                            style="-fx-font-size: 14px; -fx-padding: 10 22 10 22;"/>
+                    <Button text="Clear" styleClass="btn-secondary" onAction="#clearForm"/>
+                </HBox>
+
+                <!-- Status message -->
+                <Label fx:id="lblStatus" text=""
+                       GridPane.columnIndex="0" GridPane.rowIndex="6"
+                       GridPane.columnSpan="2" wrapText="true"/>
+            </GridPane>
+        </VBox>
+
+        <!-- ── RIGHT: Available Rooms Table ── -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <Label text="✅  Available Rooms" styleClass="section-title"/>
+            <Label text="Click a row to auto-select the room." styleClass="page-subtitle"/>
+
+            <TableView fx:id="availableRoomsTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
+                <columns>
+                    <TableColumn fx:id="colRoomNum" text="Room No."     prefWidth="110"/>
+                    <TableColumn fx:id="colType"    text="Type"         prefWidth="110"/>
+                    <TableColumn fx:id="colPrice"   text="Price/Day (₹)" prefWidth="140"/>
+                </columns>
+                <placeholder>
+                    <Label text="All rooms are currently occupied." styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+    </HBox>
+</VBox>

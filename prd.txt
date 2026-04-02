@@ -1,0 +1,176 @@
+📄 Product Requirements Document (PRD)
+🏨 Hotel Management System (JavaFX Desktop Application)
+1. 📌 Overview
+
+The Hotel Management System (HMS) is a desktop-based application built using Java and JavaFX to streamline and automate hotel operations such as room management, customer handling, booking, checkout, and billing.
+
+The system provides an interactive GUI to manage hotel data efficiently with persistent storage using files or JDBC (database).
+
+2. 🎯 Objectives
+Simplify hotel operations via an intuitive GUI
+Ensure real-time room availability tracking
+Enable secure and persistent data storage
+Automate booking, checkout, and billing processes
+Provide a scalable architecture using Maven / Gradle
+3. 👥 Target Users
+Hotel reception staff
+Hotel administrators
+Small to medium hotel businesses
+4. 🧩 Features & Functional Requirements
+4.1 🛏️ Room Management
+4
+Functionalities:
+Display room details:
+Room Number
+Room Type (Single, Double, Deluxe)
+Price per Day
+Availability Status
+GUI Actions:
+Add new rooms
+View all rooms
+Filter available rooms
+Validation Rules:
+Room number must be unique
+Price must be positive
+Room type must be selected from predefined options
+4.2 👤 Customer Management
+4
+Functionalities:
+Capture customer details:
+Customer Name
+Contact Number
+Selected Room Number
+Display booking records in a table
+Validation Rules:
+Name cannot be empty
+Contact number must be valid format
+Room must exist in system
+4.3 📅 Booking & Checkout System
+4
+Functionalities:
+Book rooms via button click
+Prevent booking if room is already occupied
+Checkout functionality:
+Release room
+Update availability
+Business Logic:
+Room status automatically updates on booking/checkout
+Prevent double booking
+4.4 💰 Billing Management
+4
+Functionalities:
+Generate bill at checkout
+Calculate total cost:
+Price per day × number of days stayed
+Display:
+Customer name
+Room details
+Duration
+Total amount
+Optional Enhancements:
+GST calculation
+Printable invoice
+5. 🖥️ GUI Requirements
+5.1 UI Components (JavaFX)
+
+Use:
+
+Label
+TextField
+Button
+ComboBox
+TableView
+Alert Dialogs
+5.2 Layout Design
+GridPane → Forms (Customer & Room input)
+VBox / HBox → Navigation & buttons
+Scene switching for different modules
+5.3 Scene Builder Integration
+
+Use Scene Builder for:
+
+Drag-and-drop UI design
+FXML-based layouts
+Cleaner separation of UI & logic
+5.4 UI/UX Requirements
+Clean, minimal interface
+Responsive layout
+Different styles/themes (CSS support in JavaFX)
+Clear feedback messages:
+Success alerts
+Error alerts
+6. 💾 Data Management
+6.1 Persistent Storage Options
+Option 1: File Storage
+Store data in:
+.txt / .csv / serialized objects
+Option 2: JDBC Database
+Use JDBC
+Recommended DB:
+MySQL / SQLite
+6.2 Data Entities
+Room
+Customer
+Booking
+Billing
+7. ⚙️ Technical Requirements
+7.1 Tech Stack
+Language: Java
+UI: JavaFX
+Build Tool: Maven / Gradle
+Database: JDBC (MySQL / SQLite)
+UI Design: Scene Builder
+7.2 Project Structure
+/src
+  /controller
+  /model
+  /view (FXML files)
+  /utils
+/resources
+  styles.css
+pom.xml / build.gradle
+7.3 Key Components
+MVC Architecture
+Event Handling (Button clicks, selections)
+Exception Handling
+Input Validation
+8. 🔄 User Flow
+Flow 1: Add Room
+Enter details → Click "Add Room"
+Validate input
+Save to database/file
+Show success message
+Flow 2: Book Room
+Select customer + room
+Click "Book"
+Check availability
+Confirm booking
+Update status
+Flow 3: Checkout
+Select booking
+Click "Checkout"
+Generate bill
+Free room
+Save record
+9. ⚠️ Constraints
+Desktop-only application
+No multi-user concurrency (basic version)
+Limited scalability without backend server
+10. 🚀 Future Enhancements
+Online booking system
+Multi-user login system
+Payment gateway integration
+Analytics dashboard
+Cloud database
+11. ✅ Success Criteria
+All CRUD operations working
+No duplicate room bookings
+Accurate billing calculation
+Smooth GUI navigation
+Persistent data storage working
+12. 📦 Deliverables
+Source code (Java + JavaFX)
+FXML files (Scene Builder)
+Database / file storage setup
+Maven/Gradle configuration
+Executable JAR
