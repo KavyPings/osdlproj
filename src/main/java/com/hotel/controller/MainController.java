@@ -1,42 +1,58 @@
 package com.hotel.controller;
 
+import com.hotel.model.Booking;
+import com.hotel.model.Customer;
+import com.hotel.model.UserSession;
+import com.hotel.utils.AppNavigator;
 import com.hotel.utils.FileHandler;
+import com.hotel.utils.HotelService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-/**
- * MainController manages the overall application shell:
- * - Sidebar navigation button clicks
- */
 public class MainController implements Initializable {
 
-    @FXML private StackPane contentArea;   
-    @FXML private VBox sidebar;            
+    @FXML private Label lblSidebarTitle;
+    @FXML private Label lblSidebarSubtitle;
+    @FXML private Label lblUserName;
+    @FXML private Label lblUserRole;
+    @FXML private StackPane contentArea;
 
     @FXML private Button btnDashboard;
-    @FXML private Button btnRooms;
     @FXML private Button btnBookings;
-    @FXML private Button btnService;
+    @FXML private Button btnRooms;
+    @FXML private Button btnHousekeeping;
+    @FXML private Button btnRoomService;
 
-    private List<Button> navButtons;
+    private final UserSession session = UserSession.getInstance();
+    private final List<Button> navButtons = new ArrayList<>();
+    private boolean customerHasActiveBooking;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         FileHandler.initialize();
+        navButtons.add(btnDashboard);
+        navButtons.add(btnBookings);
+        navButtons.add(btnRooms);
+        navButtons.add(btnHousekeeping);
+        navButtons.add(btnRoomService);
 
-        navButtons = Arrays.asList(btnDashboard, btnRooms, btnBookings, btnService);
-        loadScreen("Dashboard.fxml", btnDashboard);
+        if (!session.isLoggedIn()) {
+            AppNavigator.showLoginChoice();
+            return;
+        }
+
+        configureShell();
     }
 
     @FXML
@@ -45,46 +61,116 @@ public class MainController implements Initializable {
     }
 
     @FXML
-    private void showRooms() {
-        loadScreen("Rooms.fxml", btnRooms);
-    }
-
-    @FXML
     private void showBookings() {
         loadScreen("Booking.fxml", btnBookings);
     }
 
     @FXML
-    private void showService() {
-        loadScreen("RoomService.fxml", btnService);
+    private void showRooms() {
+        if (session.isAdmin()) {
+            loadScreen("Rooms.fxml", btnRooms);
+        }
+    }
+
+    @FXML
+    private void showHousekeeping() {
+        if (session.isAdmin() || customerHasActiveBooking) {
+            loadScreen("Housekeeping.fxml", btnHousekeeping);
+        }
+    }
+
+    @FXML
+    private void showRoomService() {
+        if (session.isAdmin() || customerHasActiveBooking) {
+            loadScreen("FoodService.fxml", btnRoomService);
+        }
+    }
+
+    @FXML
+    private void logout() {
+        session.logout();
+        AppNavigator.showLoginChoice();
+    }
+
+    private void configureShell() {
+        if (session.isAdmin()) {
+            lblSidebarTitle.setText("Admin Console");
+            lblSidebarSubtitle.setText("Bookings, rooms, housekeeping and room service");
+            lblUserName.setText(session.getFullName());
+            lblUserRole.setText("Administrator");
+            configureVisibility(true, true, true, true, true);
+            btnBookings.setText("Bookings");
+            loadScreen("Dashboard.fxml", btnDashboard);
+            return;
+        }
+
+        Customer customer = HotelService.findCustomer(session.getUsername());
+        if (customer != null) {
+            if (customer.getFullName() != null && !customer.getFullName().isBlank()) {
+                session.setFullName(customer.getFullName());
+            }
+            if (customer.getContactNumber() != null && !customer.getContactNumber().isBlank()) {
+                session.setContactNumber(customer.getContactNumber());
+            }
+            session.setRoomNumber(customer.getRoomNumber());
+        }
+
+        Booking activeBooking = customer == null ? null : HotelService.findActiveBookingForCustomer(customer);
+        customerHasActiveBooking = activeBooking != null;
+
+        lblSidebarTitle.setText("Customer Portal");
+        lblSidebarSubtitle.setText(customerHasActiveBooking
+            ? "Room details, housekeeping and room service"
+            : "Complete your booking to unlock your stay dashboard");
+        lblUserName.setText(session.getFullName());
+        lblUserRole.setText(customerHasActiveBooking ? "Checked In" : "Awaiting Booking");
+
+        if (customerHasActiveBooking) {
+            configureVisibility(true, false, false, true, true);
+            loadScreen("Dashboard.fxml", btnDashboard);
+        } else {
+            configureVisibility(false, true, false, false, false);
+            btnBookings.setText("Book Room");
+            loadScreen("Booking.fxml", btnBookings);
+        }
+    }
+
+    private void configureVisibility(boolean dashboard, boolean bookings, boolean rooms, boolean housekeeping, boolean roomService) {
+        setButtonVisible(btnDashboard, dashboard);
+        setButtonVisible(btnBookings, bookings);
+        setButtonVisible(btnRooms, rooms);
+        setButtonVisible(btnHousekeeping, housekeeping);
+        setButtonVisible(btnRoomService, roomService);
+    }
+
+    private void setButtonVisible(Button button, boolean visible) {
+        button.setVisible(visible);
+        button.setManaged(visible);
     }
 
     private void loadScreen(String fxmlFileName, Button activeButton) {
         try {
             URL fxmlUrl = getClass().getResource("/com/hotel/view/" + fxmlFileName);
             if (fxmlUrl == null) {
-                System.err.println("Cannot find FXML: " + fxmlFileName);
                 return;
             }
             Node screen = FXMLLoader.load(fxmlUrl);
             contentArea.getChildren().setAll(screen);
             setActiveButton(activeButton);
-
         } catch (IOException e) {
             e.printStackTrace();
-            System.err.println("Error loading screen: " + fxmlFileName);
         }
     }
 
-    private void setActiveButton(Button active) {
-        for (Button btn : navButtons) {
-            btn.getStyleClass().remove("nav-button-active");
-            if (!btn.getStyleClass().contains("nav-button")) {
-                btn.getStyleClass().add("nav-button");
+    private void setActiveButton(Button activeButton) {
+        for (Button button : navButtons) {
+            button.getStyleClass().remove("nav-button-active");
+            if (!button.getStyleClass().contains("nav-button")) {
+                button.getStyleClass().add("nav-button");
             }
         }
-        if (!active.getStyleClass().contains("nav-button-active")) {
-            active.getStyleClass().add("nav-button-active");
+        if (activeButton != null && !activeButton.getStyleClass().contains("nav-button-active")) {
+            activeButton.getStyleClass().add("nav-button-active");
         }
     }
 }

@@ -1,93 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.hotel.controller.BookingController"
-      styleClass="screen-container" spacing="24">
-    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+      styleClass="screen-container" spacing="22">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
 
-    <!-- ── Page Title ── -->
     <VBox spacing="4">
-        <Label text="Booking" styleClass="page-title"/>
-        <Label text="Reserve a room for a guest. Select check-in and check-out dates." styleClass="page-subtitle"/>
+        <Label fx:id="lblPageTitle" text="Bookings" styleClass="page-title"/>
+        <Label fx:id="lblPageSubtitle" text="Create and review bookings" styleClass="page-subtitle"/>
     </VBox>
 
-    <!-- ── Two-column layout: Form (left) + Available Rooms (right) ── -->
-    <HBox spacing="24" VBox.vgrow="ALWAYS">
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" spacing="14" prefWidth="420">
+            <Label text="Booking Form" styleClass="section-title"/>
+            <Label fx:id="lblIdentityHint" text="" styleClass="page-subtitle" wrapText="true"/>
 
-        <!-- ── LEFT: Booking Form ── -->
-        <VBox styleClass="card" spacing="18" prefWidth="480">
-            <Label text="📝  New Booking" styleClass="section-title"/>
+            <GridPane hgap="14" vgap="12">
+                <Label text="Customer Name" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="tfCustomerName" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-            <GridPane hgap="16" vgap="14">
-                <!-- Customer Name -->
-                <Label text="Customer Name" styleClass="form-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <TextField fx:id="tfCustomerName" promptText="Full name"
-                           styleClass="form-input" prefWidth="250"
-                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Contact Number" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="tfContactNumber" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-                <!-- Contact Number -->
-                <Label text="Contact No." styleClass="form-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <TextField fx:id="tfContactNumber" promptText="10-digit number"
-                           styleClass="form-input" prefWidth="250"
-                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Username" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="tfUsername" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
-                <!-- Room Selection -->
-                <Label text="Select Room" styleClass="form-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                <ComboBox fx:id="cbRoom" promptText="Choose available room"
-                          styleClass="form-combo" prefWidth="250"
-                          GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Room" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <ComboBox fx:id="cbRoom" styleClass="form-combo" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
-                <!-- Check-in Date -->
-                <Label text="Check-in Date" styleClass="form-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                <DatePicker fx:id="dpCheckIn" promptText="Select check-in"
-                            styleClass="form-input" prefWidth="250" style="-fx-padding: 0;"
-                            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Check In" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <DatePicker fx:id="dpCheckIn" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
 
-                <!-- Check-out Date -->
-                <Label text="Check-out Date" styleClass="form-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                <DatePicker fx:id="dpCheckOut" promptText="Select check-out"
-                            styleClass="form-input" prefWidth="250" style="-fx-padding: 0;"
-                            GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-
-                <!-- Buttons -->
-                <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="5">
-                    <Button text="🎟  Book Now" styleClass="btn-primary" onAction="#bookRoom"
-                            style="-fx-font-size: 14px; -fx-padding: 10 22 10 22;"/>
-                    <Button text="Clear" styleClass="btn-secondary" onAction="#clearForm"/>
-                </HBox>
-
-                <!-- Status message -->
-                <Label fx:id="lblStatus" text=""
-                       GridPane.columnIndex="0" GridPane.rowIndex="6"
-                       GridPane.columnSpan="2" wrapText="true"/>
+                <Label text="Check Out" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <DatePicker fx:id="dpCheckOut" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
             </GridPane>
+
+            <Label fx:id="lblPasswordHint" text="" styleClass="page-subtitle" wrapText="true"/>
+
+            <HBox spacing="10">
+                <Button text="Book Room" styleClass="btn-primary" onAction="#bookRoom"/>
+                <Button text="Clear" styleClass="btn-secondary" onAction="#clearForm"/>
+            </HBox>
+
+            <Label fx:id="lblStatus" text="" wrapText="true"/>
         </VBox>
 
-        <!-- ── RIGHT: Available Rooms Table ── -->
         <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
-            <Label text="✅  Available Rooms" styleClass="section-title"/>
-            <Label text="Click a row to auto-select the room." styleClass="page-subtitle"/>
-
+            <Label text="Available Rooms" styleClass="section-title"/>
+            <Label text="Select a room from the table to auto-fill the room picker." styleClass="page-subtitle"/>
             <TableView fx:id="availableRoomsTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
                 <columns>
-                    <TableColumn fx:id="colRoomNum" text="Room No."     prefWidth="110"/>
-                    <TableColumn fx:id="colType"    text="Type"         prefWidth="110"/>
-                    <TableColumn fx:id="colPrice"   text="Price/Day (₹)" prefWidth="140"/>
+                    <TableColumn fx:id="colRoomNum" text="Room" prefWidth="120"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="140"/>
+                    <TableColumn fx:id="colPrice" text="Price / Day" prefWidth="140"/>
                 </columns>
                 <placeholder>
-                    <Label text="All rooms are currently occupied." styleClass="table-placeholder"/>
+                    <Label text="No rooms are available right now." styleClass="table-placeholder"/>
                 </placeholder>
             </TableView>
         </VBox>
-
     </HBox>
+
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Booking Log" styleClass="section-title"/>
+        <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
+            <columns>
+                <TableColumn fx:id="colBookingId" text="Booking ID" prefWidth="140"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="170"/>
+                <TableColumn fx:id="colContact" text="Contact" prefWidth="130"/>
+                <TableColumn fx:id="colBookedRoom" text="Room" prefWidth="90"/>
+                <TableColumn fx:id="colCheckIn" text="Check In" prefWidth="110"/>
+                <TableColumn fx:id="colCheckOut" text="Check Out" prefWidth="110"/>
+                <TableColumn fx:id="colAmount" text="Amount" prefWidth="110"/>
+                <TableColumn fx:id="colStatusText" text="Status" prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="No bookings to show yet." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+    </VBox>
 </VBox>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.FoodServiceController"
+      styleClass="screen-container" spacing="22">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+
+    <VBox spacing="4">
+        <Label fx:id="lblPageTitle" text="Room Service" styleClass="page-title"/>
+        <Label fx:id="lblPageSubtitle" text="" styleClass="page-subtitle"/>
+    </VBox>
+
+    <VBox fx:id="orderCard" styleClass="card" spacing="12">
+        <Label text="Order Menu Item" styleClass="section-title"/>
+        <ComboBox fx:id="cbMenuItem" promptText="Choose food or beverage" styleClass="form-combo"/>
+        <Spinner fx:id="spQuantity"/>
+        <HBox spacing="10">
+            <Button text="Place Order" styleClass="btn-primary" onAction="#placeOrder"/>
+        </HBox>
+    </VBox>
+
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Room Service Log" styleClass="section-title"/>
+        <TableView fx:id="orderTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
+            <columns>
+                <TableColumn fx:id="colOrderId" text="Order ID" prefWidth="110"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="110"/>
+                <TableColumn fx:id="colRoom" text="Room" prefWidth="70"/>
+                <TableColumn fx:id="colItem" text="Item" prefWidth="170"/>
+                <TableColumn fx:id="colQuantity" text="Qty" prefWidth="70"/>
+                <TableColumn fx:id="colStatusText" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="colStage" text="Stage" prefWidth="150"/>
+                <TableColumn fx:id="colTotal" text="Total" prefWidth="100"/>
+                <TableColumn fx:id="colTime" text="Ordered At" prefWidth="170"/>
+                <TableColumn fx:id="colEta" text="ETA" prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="No room service orders yet." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+        <Label fx:id="lblStatus" text="" wrapText="true"/>
+    </VBox>
+</VBox>

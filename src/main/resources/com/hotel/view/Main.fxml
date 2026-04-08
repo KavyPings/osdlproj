@@ -1,58 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.hotel.controller.MainController"
             prefWidth="1200" prefHeight="750"
             styleClass="root-pane">
-
-    <!-- ══════════════════════════════ SIDEBAR ══════════════════════════════ -->
     <left>
-        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
-            <padding><Insets top="0" right="0" bottom="20" left="0"/></padding>
+        <VBox styleClass="sidebar" prefWidth="250" spacing="16">
+            <padding>
+                <Insets top="28" right="18" bottom="22" left="18"/>
+            </padding>
 
-            <!-- Hotel branding header -->
-            <VBox styleClass="sidebar-header" alignment="CENTER">
-                <padding><Insets top="30" right="20" bottom="30" left="20"/></padding>
-                <Label text="🏨" style="-fx-font-size: 32;"/>
-                <Label text="MalibuHotel" styleClass="brand-name"/>
-                <Label text="Management System" styleClass="brand-sub"/>
+            <VBox spacing="4">
+                <Label fx:id="lblSidebarTitle" text="Portal" styleClass="brand-name"/>
+                <Label fx:id="lblSidebarSubtitle" text="Role based navigation" styleClass="brand-sub"/>
             </VBox>
 
-            <!-- Navigation buttons -->
-            <VBox spacing="4" style="-fx-padding: 10 12 10 12;">
-                <Button fx:id="btnDashboard"    text="🏠  Dashboard"
-                        maxWidth="Infinity" styleClass="nav-button"
-                        onAction="#showDashboard"/>
-                <Button fx:id="btnRooms"        text="🛏  Rooms"
-                        maxWidth="Infinity" styleClass="nav-button"
-                        onAction="#showRooms"/>
-                <Button fx:id="btnBookings"     text="📅  Bookings"
-                        maxWidth="Infinity" styleClass="nav-button"
-                        onAction="#showBookings"/>
-                <Button fx:id="btnService"      text="🛎  Room Service"
-                        maxWidth="Infinity" styleClass="nav-button"
-                        onAction="#showService"/>
+            <VBox spacing="4">
+                <Button fx:id="btnDashboard" text="Dashboard" maxWidth="Infinity" styleClass="nav-button" onAction="#showDashboard"/>
+                <Button fx:id="btnBookings" text="Bookings" maxWidth="Infinity" styleClass="nav-button" onAction="#showBookings"/>
+                <Button fx:id="btnRooms" text="Rooms" maxWidth="Infinity" styleClass="nav-button" onAction="#showRooms"/>
+                <Button fx:id="btnHousekeeping" text="Housekeeping" maxWidth="Infinity" styleClass="nav-button" onAction="#showHousekeeping"/>
+                <Button fx:id="btnRoomService" text="Room Service" maxWidth="Infinity" styleClass="nav-button" onAction="#showRoomService"/>
             </VBox>
 
-            <!-- Spacer -->
             <Region VBox.vgrow="ALWAYS"/>
 
-            <!-- Footer -->
-            <VBox alignment="CENTER">
-                <padding><Insets top="0" right="15" bottom="15" left="15"/></padding>
-                <Label text="v1.0.1  •  Light Theme" styleClass="sidebar-footer"/>
+            <VBox spacing="10" styleClass="user-panel">
+                <Label fx:id="lblUserName" text="User" styleClass="user-name"/>
+                <Label fx:id="lblUserRole" text="Role" styleClass="user-role"/>
+                <Button text="Logout" maxWidth="Infinity" styleClass="btn-secondary" onAction="#logout"/>
             </VBox>
         </VBox>
     </left>
 
-    <!-- ════════════════════════════ CONTENT AREA ════════════════════════════ -->
     <center>
-        <!-- Child screens (Dashboard, Rooms, etc.) are loaded dynamically here -->
         <StackPane fx:id="contentArea" styleClass="content-area"/>
     </center>
-
 </BorderPane>

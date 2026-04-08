@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.hotel.controller.AdminLoginController"
+           styleClass="auth-root">
+    <VBox styleClass="auth-card" spacing="14" maxWidth="420">
+        <padding>
+            <Insets top="34" right="34" bottom="34" left="34"/>
+        </padding>
+        <Label text="Admin Login" styleClass="page-title"/>
+        <Label text="Username: Kavy | Password: password" styleClass="page-subtitle"/>
+        <TextField fx:id="tfUsername" promptText="Username" styleClass="form-input"/>
+        <PasswordField fx:id="pfPassword" promptText="Password" styleClass="form-input"/>
+        <Label fx:id="lblStatus" text="" wrapText="true"/>
+        <Button text="Login" maxWidth="Infinity" styleClass="btn-primary" onAction="#login"/>
+        <Button text="Back" maxWidth="Infinity" styleClass="btn-secondary" onAction="#back"/>
+    </VBox>
+</StackPane>

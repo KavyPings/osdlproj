@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.HousekeepingController"
+      styleClass="screen-container" spacing="22">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+
+    <VBox spacing="4">
+        <Label fx:id="lblPageTitle" text="Housekeeping" styleClass="page-title"/>
+        <Label fx:id="lblPageSubtitle" text="" styleClass="page-subtitle"/>
+    </VBox>
+
+    <VBox fx:id="requestCard" styleClass="card" spacing="12">
+        <Label text="New Housekeeping Task" styleClass="section-title"/>
+        <ComboBox fx:id="cbRoomNumber" styleClass="form-combo"/>
+        <ComboBox fx:id="cbServiceType" promptText="Select housekeeping request" styleClass="form-combo"/>
+        <HBox spacing="10">
+            <Button text="Add Task" styleClass="btn-primary" onAction="#addTask"/>
+        </HBox>
+    </VBox>
+
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Housekeeping Log" styleClass="section-title"/>
+        <TableView fx:id="taskTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
+            <columns>
+                <TableColumn fx:id="colRequestId" text="Request ID" prefWidth="130"/>
+                <TableColumn fx:id="colRoomNumber" text="Room" prefWidth="80"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="110"/>
+                <TableColumn fx:id="colCreatedBy" text="Created By" prefWidth="100"/>
+                <TableColumn fx:id="colTaskType" text="Task" prefWidth="130"/>
+                <TableColumn fx:id="colStatusText" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="colStage" text="Stage" prefWidth="140"/>
+                <TableColumn fx:id="colRequestedAt" text="Requested At" prefWidth="180"/>
+                <TableColumn fx:id="colEta" text="ETA" prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="No housekeeping tasks yet." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+        <Label fx:id="lblStatus" text="" wrapText="true"/>
+    </VBox>
+</VBox>
