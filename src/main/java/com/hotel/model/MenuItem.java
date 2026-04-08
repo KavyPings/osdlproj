@@ -1,12 +1,8 @@
 package com.hotel.model;
 
-/**
- * Model class representing a food/beverage menu item.
- * Admin can add new items; customers see the full menu.
- */
 public class MenuItem {
 
-    private String category;   // "Breakfast", "Main Course", "Beverages", "Desserts"
+    private String category;
     private String itemName;
     private double price;
 
@@ -18,18 +14,12 @@ public class MenuItem {
         this.price = price;
     }
 
-    // ─── Getters & Setters ───────────────────────────────────────────────────────
-
-    public String getCategory()              { return category; }
-    public void   setCategory(String c)      { this.category = c; }
-
-    public String getItemName()              { return itemName; }
-    public void   setItemName(String n)      { this.itemName = n; }
-
-    public double getPrice()                 { return price; }
-    public void   setPrice(double p)         { this.price = p; }
-
-    // ─── CSV Serialization ───────────────────────────────────────────────────────
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public String getItemName() { return itemName; }
+    public void setItemName(String itemName) { this.itemName = itemName; }
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
 
     public String toCSV() {
         return category + "," + itemName + "," + price;
@@ -47,6 +37,6 @@ public class MenuItem {
 
     @Override
     public String toString() {
-        return itemName + " - ₹" + price;
+        return itemName + " - Rs " + price;
     }
 }

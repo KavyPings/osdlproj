@@ -17,8 +17,8 @@
         <padding>
             <Insets top="28" right="28" bottom="28" left="28"/>
         </padding>
-        <Label text="Customer Login" styleClass="page-title"/>
-        <Label text="Register as a new customer or sign in as an existing one." styleClass="page-subtitle"/>
+        <Label text="Malibu Hotel" styleClass="hero-title"/>
+        <Label text="Register as a new guest or sign in to your Malibu Hotel account." styleClass="hero-subtitle"/>
 
         <TabPane tabClosingPolicy="UNAVAILABLE">
             <tabs>

@@ -1,8 +1,5 @@
 package com.hotel.model;
 
-/**
- * Singleton that stores the current application session.
- */
 public class UserSession {
 
     public enum UserType { ADMIN, CUSTOMER }
@@ -48,47 +45,15 @@ public class UserSession {
         this.roomNumber = null;
     }
 
-    public boolean isLoggedIn() {
-        return userType != null;
-    }
-
-    public boolean isAdmin() {
-        return userType == UserType.ADMIN;
-    }
-
-    public boolean isCustomer() {
-        return userType == UserType.CUSTOMER;
-    }
-
-    public UserType getUserType() {
-        return userType;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public String getContactNumber() {
-        return contactNumber;
-    }
-
-    public String getRoomNumber() {
-        return roomNumber;
-    }
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    public void setContactNumber(String contactNumber) {
-        this.contactNumber = contactNumber;
-    }
-
-    public void setRoomNumber(String roomNumber) {
-        this.roomNumber = roomNumber;
-    }
+    public boolean isLoggedIn() { return userType != null; }
+    public boolean isAdmin() { return userType == UserType.ADMIN; }
+    public boolean isCustomer() { return userType == UserType.CUSTOMER; }
+    public UserType getUserType() { return userType; }
+    public String getUsername() { return username; }
+    public String getFullName() { return fullName; }
+    public String getContactNumber() { return contactNumber; }
+    public String getRoomNumber() { return roomNumber; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+    public void setContactNumber(String contactNumber) { this.contactNumber = contactNumber; }
+    public void setRoomNumber(String roomNumber) { this.roomNumber = roomNumber; }
 }

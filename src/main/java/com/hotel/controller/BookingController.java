@@ -241,7 +241,8 @@ public class BookingController implements Initializable {
             bookings.setAll(HotelService.getBookingsSorted());
             return;
         }
-        bookings.setAll(HotelService.getBookingsForContact(session.getContactNumber()));
+        Customer customer = resolveCustomerForCurrentSession();
+        bookings.setAll(HotelService.getBookingsForCustomer(customer.getUsername(), customer.getContactNumber()));
     }
 
     private String read(TextField field) {

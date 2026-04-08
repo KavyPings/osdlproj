@@ -8,6 +8,7 @@ import com.hotel.model.FoodOrder;
 import com.hotel.model.Room;
 import com.hotel.model.ServiceTask;
 import com.hotel.model.UserSession;
+import com.hotel.utils.AppNavigator;
 import com.hotel.utils.FileHandler;
 import com.hotel.utils.HotelService;
 import javafx.animation.KeyFrame;
@@ -17,11 +18,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
@@ -59,22 +61,29 @@ public class DashboardController implements Initializable {
     @FXML private VBox customerPanel;
     @FXML private CheckBox chkDnd;
     @FXML private Label lblDndStatus;
+    @FXML private Button btnCustomerCheckout;
+    @FXML private TableView<Booking> customerBookingTable;
+    @FXML private TableColumn<Booking, String> bkColBookingId;
+    @FXML private TableColumn<Booking, String> bkColRoom;
+    @FXML private TableColumn<Booking, String> bkColCheckIn;
+    @FXML private TableColumn<Booking, String> bkColCheckOut;
+    @FXML private TableColumn<Booking, String> bkColAmount;
+    @FXML private TableColumn<Booking, String> bkColStatus;
     @FXML private TableView<ServiceTask> customerHousekeepingTable;
     @FXML private TableColumn<ServiceTask, String> hkColTask;
     @FXML private TableColumn<ServiceTask, String> hkColCreatedBy;
     @FXML private TableColumn<ServiceTask, String> hkColStatus;
     @FXML private TableColumn<ServiceTask, String> hkColStage;
     @FXML private TableColumn<ServiceTask, String> hkColRequestedAt;
-    @FXML private TableColumn<ServiceTask, String> hkColEta;
     @FXML private TableView<FoodOrder> customerRoomServiceTable;
     @FXML private TableColumn<FoodOrder, String> rsColItem;
     @FXML private TableColumn<FoodOrder, String> rsColQuantity;
     @FXML private TableColumn<FoodOrder, String> rsColStatus;
     @FXML private TableColumn<FoodOrder, String> rsColStage;
     @FXML private TableColumn<FoodOrder, String> rsColOrderedAt;
-    @FXML private TableColumn<FoodOrder, String> rsColEta;
 
     private final ObservableList<DashboardRow> adminRows = FXCollections.observableArrayList();
+    private final ObservableList<Booking> bookingHistoryRows = FXCollections.observableArrayList();
     private final ObservableList<ServiceTask> housekeepingRows = FXCollections.observableArrayList();
     private final ObservableList<FoodOrder> roomServiceRows = FXCollections.observableArrayList();
     private final UserSession session = UserSession.getInstance();
@@ -99,24 +108,57 @@ public class DashboardController implements Initializable {
         loadCustomerDashboard();
     }
 
+    @FXML
+    private void checkoutCurrentRoom() {
+        String roomNumber = session.getRoomNumber();
+        if (roomNumber == null || roomNumber.isBlank()) {
+            return;
+        }
+
+        Bill bill = HotelService.checkoutRoom(roomNumber);
+        if (bill == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Checkout Unavailable");
+            alert.setHeaderText("No active stay found");
+            alert.setContentText("This room is already checked out or no active booking exists.");
+            alert.showAndWait();
+            return;
+        }
+
+        session.setRoomNumber("");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Checkout Successful");
+        alert.setHeaderText("You have checked out of room " + bill.getRoomNumber());
+        alert.setContentText("Final bill amount: Rs " + String.format("%.2f", bill.getTotalAmount()));
+        alert.showAndWait();
+        AppNavigator.showMainShell();
+    }
+
     private void configureAdminTable() {
-        adminCol1.setCellValueFactory(new PropertyValueFactory<>("column1"));
-        adminCol2.setCellValueFactory(new PropertyValueFactory<>("column2"));
-        adminCol3.setCellValueFactory(new PropertyValueFactory<>("column3"));
-        adminCol4.setCellValueFactory(new PropertyValueFactory<>("column4"));
-        adminCol5.setCellValueFactory(new PropertyValueFactory<>("column5"));
-        adminCol6.setCellValueFactory(new PropertyValueFactory<>("column6"));
+        adminCol1.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getColumn1()));
+        adminCol2.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getColumn2()));
+        adminCol3.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getColumn3()));
+        adminCol4.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getColumn4()));
+        adminCol5.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getColumn5()));
+        adminCol6.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getColumn6()));
         adminTable.setItems(adminRows);
     }
 
     private void configureCustomerTables() {
+        customerBookingTable.setItems(bookingHistoryRows);
+        bkColBookingId.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getBookingId()));
+        bkColRoom.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getRoomNumber()));
+        bkColCheckIn.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getCheckInDate()));
+        bkColCheckOut.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getCheckOutDate()));
+        bkColAmount.setCellValueFactory(item -> new ReadOnlyStringWrapper("Rs " + String.format("%.2f", item.getValue().getTotalAmount())));
+        bkColStatus.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStatus()));
+
         customerHousekeepingTable.setItems(housekeepingRows);
         hkColTask.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getTaskType()));
         hkColCreatedBy.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getCreatedBy()));
         hkColStatus.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStatus()));
         hkColStage.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStage()));
         hkColRequestedAt.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatTimestamp(item.getValue().getRequestedAt())));
-        hkColEta.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatRemaining(item.getValue().getEstimatedCompletionAt(), item.getValue().getStatus())));
 
         customerRoomServiceTable.setItems(roomServiceRows);
         rsColItem.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getItemName()));
@@ -124,7 +166,6 @@ public class DashboardController implements Initializable {
         rsColStatus.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStatus()));
         rsColStage.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStage()));
         rsColOrderedAt.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatTimestamp(item.getValue().getTimestamp())));
-        rsColEta.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatRemaining(item.getValue().getEstimatedCompletionAt(), item.getValue().getStatus())));
     }
 
     private void loadAdminDashboard() {
@@ -177,8 +218,12 @@ public class DashboardController implements Initializable {
         Customer customer = HotelService.findCustomer(session.getUsername());
         Booking booking = customer == null ? null : HotelService.findActiveBookingForCustomer(customer);
         Room room = booking == null ? null : HotelService.findRoom(booking.getRoomNumber());
-        List<ServiceTask> tasks = booking == null ? List.of() : HotelService.getHousekeepingForRoom(booking.getRoomNumber());
-        List<FoodOrder> orders = booking == null ? List.of() : HotelService.getFoodOrdersForRoom(booking.getRoomNumber());
+        List<Booking> bookingHistory = HotelService.getBookingsForCustomer(
+            session.getUsername(),
+            customer == null ? session.getContactNumber() : customer.getContactNumber()
+        );
+        List<ServiceTask> tasks = booking == null ? List.of() : loadHousekeepingRows(booking.getRoomNumber());
+        List<FoodOrder> orders = booking == null ? List.of() : loadRoomServiceRows(booking.getRoomNumber());
         double totalCost = booking == null ? 0.0 : HotelService.getCurrentTotalForRoom(booking.getRoomNumber());
 
         lblPageTitle.setText("Customer Dashboard");
@@ -194,12 +239,15 @@ public class DashboardController implements Initializable {
         boolean dnd = customer != null && customer.isDoNotDisturb();
         chkDnd.setSelected(dnd);
         chkDnd.setDisable(booking == null);
+        btnCustomerCheckout.setDisable(booking == null);
         lblDndStatus.setText(booking == null
             ? "DND becomes available after check-in."
             : (dnd ? "DND is ON. Admin cannot assign housekeeping." : "DND is OFF. Housekeeping can be assigned."));
 
+        bookingHistoryRows.setAll(bookingHistory);
         housekeepingRows.setAll(tasks);
         roomServiceRows.setAll(orders);
+        customerBookingTable.refresh();
         customerHousekeepingTable.refresh();
         customerRoomServiceTable.refresh();
     }
@@ -218,5 +266,13 @@ public class DashboardController implements Initializable {
 
     private String currency(double value) {
         return "Rs " + String.format("%.2f", value);
+    }
+
+    private List<ServiceTask> loadHousekeepingRows(String roomNumber) {
+        return HotelService.getHousekeepingForRoom(roomNumber);
+    }
+
+    private List<FoodOrder> loadRoomServiceRows(String roomNumber) {
+        return HotelService.getFoodOrdersForRoom(roomNumber);
     }
 }

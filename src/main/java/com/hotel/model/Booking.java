@@ -1,9 +1,5 @@
 package com.hotel.model;
 
-/**
- * Model class representing a Room Booking.
- * Fields: bookingId, customerName, contactNumber, roomNumber, checkInDate, checkOutDate, status
- */
 public class Booking {
 
     private String bookingId;
@@ -13,64 +9,44 @@ public class Booking {
     private String checkInDate;
     private String checkOutDate;
     private double totalAmount;
-    private String status;   // "Active" or "Completed"
-
-    // ─── Constructors ───────────────────────────────────────────────────────────
+    private String status;
 
     public Booking() {}
 
-    public Booking(String bookingId, String customerName, String contactNumber, 
+    public Booking(String bookingId, String customerName, String contactNumber,
                    String roomNumber, String checkInDate, String checkOutDate, double totalAmount, String status) {
-        this.bookingId     = bookingId;
-        this.customerName  = customerName;
+        this.bookingId = bookingId;
+        this.customerName = customerName;
         this.contactNumber = contactNumber;
-        this.roomNumber    = roomNumber;
-        this.checkInDate   = checkInDate;
-        this.checkOutDate  = checkOutDate;
-        this.totalAmount   = totalAmount;
-        this.status        = status;
+        this.roomNumber = roomNumber;
+        this.checkInDate = checkInDate;
+        this.checkOutDate = checkOutDate;
+        this.totalAmount = totalAmount;
+        this.status = status;
     }
 
-    // ─── Getters & Setters ───────────────────────────────────────────────────────
+    public String getBookingId() { return bookingId; }
+    public void setBookingId(String bookingId) { this.bookingId = bookingId; }
+    public String getCustomerName() { return customerName; }
+    public void setCustomerName(String customerName) { this.customerName = customerName; }
+    public String getContactNumber() { return contactNumber; }
+    public void setContactNumber(String contactNumber) { this.contactNumber = contactNumber; }
+    public String getRoomNumber() { return roomNumber; }
+    public void setRoomNumber(String roomNumber) { this.roomNumber = roomNumber; }
+    public String getCheckInDate() { return checkInDate; }
+    public void setCheckInDate(String checkInDate) { this.checkInDate = checkInDate; }
+    public String getCheckOutDate() { return checkOutDate; }
+    public void setCheckOutDate(String checkOutDate) { this.checkOutDate = checkOutDate; }
+    public double getTotalAmount() { return totalAmount; }
+    public void setTotalAmount(double totalAmount) { this.totalAmount = totalAmount; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 
-    public String    getBookingId()               { return bookingId; }
-    public void      setBookingId(String id)      { this.bookingId = id; }
-
-    public String    getCustomerName()            { return customerName; }
-    public void      setCustomerName(String n)    { this.customerName = n; }
-
-    public String    getContactNumber()           { return contactNumber; }
-    public void      setContactNumber(String c)   { this.contactNumber = c; }
-
-    public String    getRoomNumber()              { return roomNumber; }
-    public void      setRoomNumber(String r)      { this.roomNumber = r; }
-
-    public String    getCheckInDate()             { return checkInDate; }
-    public void      setCheckInDate(String c)     { this.checkInDate = c; }
-
-    public String    getCheckOutDate()            { return checkOutDate; }
-    public void      setCheckOutDate(String c)    { this.checkOutDate = c; }
-
-    public double    getTotalAmount()             { return totalAmount; }
-    public void      setTotalAmount(double a)     { this.totalAmount = a; }
-
-    public String    getStatus()                  { return status; }
-    public void      setStatus(String s)          { this.status = s; }
-
-    // ─── CSV Serialization ───────────────────────────────────────────────────────
-
-    /**
-     * Converts this Booking to a CSV line.
-     * Format: bookingId,customerName,contactNumber,roomNumber,checkInDate,checkOutDate,totalAmount,status
-     */
     public String toCSV() {
-        return bookingId + "," + customerName + "," + contactNumber + "," 
-             + roomNumber + "," + checkInDate + "," + checkOutDate + "," + totalAmount + "," + status;
+        return bookingId + "," + customerName + "," + contactNumber + ","
+            + roomNumber + "," + checkInDate + "," + checkOutDate + "," + totalAmount + "," + status;
     }
 
-    /**
-     * Creates a Booking from a CSV line.
-     */
     public static Booking fromCSV(String csvLine) {
         String[] parts = csvLine.split(",");
         if (parts.length < 8) return null;

@@ -13,8 +13,8 @@
         <padding>
             <Insets top="34" right="34" bottom="34" left="34"/>
         </padding>
-        <Label text="Hotel Management System" styleClass="page-title"/>
-        <Label text="Choose how you want to enter the system." styleClass="page-subtitle"/>
+        <Label text="Malibu Hotel" styleClass="hero-title"/>
+        <Label text="Choose how you want to enter Malibu Hotel." styleClass="hero-subtitle"/>
         <Button text="Customer Login" maxWidth="Infinity" styleClass="btn-primary btn-large" onAction="#openCustomerLogin"/>
         <Button text="Admin Login" maxWidth="Infinity" styleClass="btn-secondary btn-large" onAction="#openAdminLogin"/>
     </VBox>

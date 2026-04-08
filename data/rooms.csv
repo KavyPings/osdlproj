@@ -1,7 +1,7 @@
 101,Single,1500.0,false
-102,Single,1500.0,false
+102,Single,1500.0,true
 103,Single,1500.0,true
-201,Double,2500.0,true
+201,Double,2500.0,false
 202,Double,2500.0,true
 203,Double,2500.0,true
 204,Double,2500.0,true

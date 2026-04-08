@@ -15,7 +15,8 @@
         <padding>
             <Insets top="34" right="34" bottom="34" left="34"/>
         </padding>
-        <Label text="Admin Login" styleClass="page-title"/>
+        <Label text="Malibu Hotel" styleClass="hero-title"/>
+        <Label text="Admin login" styleClass="hero-subtitle"/>
         <Label text="Username: Kavy | Password: password" styleClass="page-subtitle"/>
         <TextField fx:id="tfUsername" promptText="Username" styleClass="form-input"/>
         <PasswordField fx:id="pfPassword" promptText="Password" styleClass="form-input"/>

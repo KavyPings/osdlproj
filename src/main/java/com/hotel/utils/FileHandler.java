@@ -20,9 +20,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * CSV storage helper for the application.
- */
 public class FileHandler {
 
     private static final String DATA_DIR = "data";

@@ -188,16 +188,16 @@ public final class ServiceSyncManager {
 
     private long defaultHousekeepingDuration(String taskType) {
         if ("Maintenance".equalsIgnoreCase(taskType)) {
-            return 24L;
+            return 8L;
         }
         if ("Linen Change".equalsIgnoreCase(taskType)) {
-            return 16L;
+            return 6L;
         }
-        return 12L;
+        return 5L;
     }
 
     private long defaultFoodDuration(FoodOrder order) {
-        return Math.max(12L, 10L + (long) order.getQuantity() * 4L);
+        return Math.max(5L, 4L + (long) order.getQuantity() * 2L);
     }
 
     private void sleepSeconds(long seconds) {

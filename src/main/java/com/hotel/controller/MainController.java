@@ -94,8 +94,8 @@ public class MainController implements Initializable {
 
     private void configureShell() {
         if (session.isAdmin()) {
-            lblSidebarTitle.setText("Admin Console");
-            lblSidebarSubtitle.setText("Bookings, rooms, housekeeping and room service");
+            lblSidebarTitle.setText("Malibu Hotel");
+            lblSidebarSubtitle.setText("Admin console for bookings, rooms and live logs");
             lblUserName.setText(session.getFullName());
             lblUserRole.setText("Administrator");
             configureVisibility(true, true, true, true, true);
@@ -118,9 +118,9 @@ public class MainController implements Initializable {
         Booking activeBooking = customer == null ? null : HotelService.findActiveBookingForCustomer(customer);
         customerHasActiveBooking = activeBooking != null;
 
-        lblSidebarTitle.setText("Customer Portal");
+        lblSidebarTitle.setText("Malibu Hotel");
         lblSidebarSubtitle.setText(customerHasActiveBooking
-            ? "Room details, housekeeping and room service"
+            ? "Customer portal for your stay, services and updates"
             : "Complete your booking to unlock your stay dashboard");
         lblUserName.setText(session.getFullName());
         lblUserRole.setText(customerHasActiveBooking ? "Checked In" : "Awaiting Booking");

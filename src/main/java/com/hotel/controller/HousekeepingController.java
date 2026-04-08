@@ -44,7 +44,6 @@ public class HousekeepingController implements Initializable {
     @FXML private TableColumn<ServiceTask, String> colStatusText;
     @FXML private TableColumn<ServiceTask, String> colStage;
     @FXML private TableColumn<ServiceTask, String> colRequestedAt;
-    @FXML private TableColumn<ServiceTask, String> colEta;
 
     private final ObservableList<ServiceTask> tasks = FXCollections.observableArrayList();
     private final UserSession session = UserSession.getInstance();
@@ -59,7 +58,6 @@ public class HousekeepingController implements Initializable {
         colStatusText.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStatus()));
         colStage.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStage()));
         colRequestedAt.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatTimestamp(item.getValue().getRequestedAt())));
-        colEta.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatRemaining(item.getValue().getEstimatedCompletionAt(), item.getValue().getStatus())));
         taskTable.setItems(tasks);
 
         cbServiceType.setItems(FXCollections.observableArrayList("Cleaning", "Linen Change", "Maintenance"));

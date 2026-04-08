@@ -25,19 +25,19 @@ public final class AppNavigator {
     }
 
     public static void showLoginChoice() {
-        show("/com/hotel/view/LoginChoice.fxml", "Hotel Management System");
+        show("/com/hotel/view/LoginChoice.fxml", "Malibu Hotel");
     }
 
     public static void showAdminLogin() {
-        show("/com/hotel/view/AdminLogin.fxml", "Admin Login");
+        show("/com/hotel/view/AdminLogin.fxml", "Malibu Hotel - Admin Login");
     }
 
     public static void showCustomerAuth() {
-        show("/com/hotel/view/CustomerAuth.fxml", "Customer Login");
+        show("/com/hotel/view/CustomerAuth.fxml", "Malibu Hotel - Customer Login");
     }
 
     public static void showMainShell() {
-        show("/com/hotel/view/Main.fxml", "Hotel Management System");
+        show("/com/hotel/view/Main.fxml", "Malibu Hotel");
     }
 
     public static void show(String fxmlPath, String title) {

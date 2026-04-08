@@ -1,5 +1,6 @@
 package com.hotel.utils;
 
+import com.hotel.model.Bill;
 import com.hotel.model.Booking;
 import com.hotel.model.Customer;
 import com.hotel.model.FoodOrder;
@@ -160,6 +161,68 @@ public final class HotelService {
         return getBookingsSorted().stream()
             .filter(booking -> contactNumber.equals(booking.getContactNumber()))
             .collect(Collectors.toList());
+    }
+
+    public static List<Booking> getBookingsForCustomer(String username, String contactNumber) {
+        String resolvedContact = contactNumber;
+        if (!Validator.isValidContact(resolvedContact) && Validator.isNonEmpty(username)) {
+            Customer customer = findCustomer(username);
+            if (customer != null) {
+                resolvedContact = customer.getContactNumber();
+            }
+        }
+        return getBookingsForContact(resolvedContact);
+    }
+
+    public static Bill checkoutRoom(String roomNumber) {
+        Booking activeBooking = findActiveBookingForRoom(roomNumber);
+        Room room = findRoom(roomNumber);
+        if (activeBooking == null || room == null) {
+            return null;
+        }
+
+        double roomCharges = activeBooking.getTotalAmount();
+        double foodCharges = getFoodTotalForRoom(roomNumber);
+        double totalAmount = roomCharges + foodCharges;
+
+        List<Booking> bookings = FileHandler.loadBookings();
+        bookings.stream()
+            .filter(booking -> activeBooking.getBookingId().equals(booking.getBookingId()))
+            .findFirst()
+            .ifPresent(booking -> booking.setStatus("Completed"));
+        FileHandler.saveBookings(bookings);
+
+        List<Bill> bills = FileHandler.loadBills();
+        bills.add(new Bill(
+            "BILL-" + activeBooking.getBookingId(),
+            activeBooking.getCustomerName(),
+            activeBooking.getContactNumber(),
+            room.getRoomNumber(),
+            room.getType(),
+            room.getPricePerDay(),
+            activeBooking.getCheckInDate(),
+            activeBooking.getCheckOutDate(),
+            totalAmount
+        ));
+        FileHandler.saveBills(bills);
+
+        List<Room> rooms = FileHandler.loadRooms();
+        rooms.stream()
+            .filter(item -> roomNumber.equals(item.getRoomNumber()))
+            .findFirst()
+            .ifPresent(item -> item.setAvailable(true));
+        FileHandler.saveRooms(rooms);
+
+        List<Customer> customers = FileHandler.loadCustomers();
+        customers.stream()
+            .filter(customer -> roomNumber.equals(customer.getRoomNumber()))
+            .forEach(customer -> {
+                customer.setRoomNumber("");
+                customer.setDoNotDisturb(false);
+            });
+        FileHandler.saveCustomers(customers);
+
+        return bills.get(bills.size() - 1);
     }
 
     public static String formatTimestamp(String value) {

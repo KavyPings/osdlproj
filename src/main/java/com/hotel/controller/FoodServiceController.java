@@ -46,7 +46,6 @@ public class FoodServiceController implements Initializable {
     @FXML private TableColumn<FoodOrder, String> colStage;
     @FXML private TableColumn<FoodOrder, String> colTotal;
     @FXML private TableColumn<FoodOrder, String> colTime;
-    @FXML private TableColumn<FoodOrder, String> colEta;
 
     private final ObservableList<FoodOrder> orders = FXCollections.observableArrayList();
     private final UserSession session = UserSession.getInstance();
@@ -62,7 +61,6 @@ public class FoodServiceController implements Initializable {
         colStage.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStage()));
         colTotal.setCellValueFactory(item -> new ReadOnlyStringWrapper("Rs " + String.format("%.2f", item.getValue().getTotalPrice())));
         colTime.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatTimestamp(item.getValue().getTimestamp())));
-        colEta.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatRemaining(item.getValue().getEstimatedCompletionAt(), item.getValue().getStatus())));
         orderTable.setItems(orders);
 
         cbMenuItem.setItems(FXCollections.observableArrayList(FileHandler.loadMenuItems()));

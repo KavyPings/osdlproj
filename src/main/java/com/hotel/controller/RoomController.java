@@ -2,7 +2,6 @@ package com.hotel.controller;
 
 import com.hotel.model.Bill;
 import com.hotel.model.Booking;
-import com.hotel.model.Customer;
 import com.hotel.model.Room;
 import com.hotel.utils.FileHandler;
 import com.hotel.utils.HotelService;
@@ -22,8 +21,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
@@ -142,27 +139,20 @@ public class RoomController implements Initializable {
     }
 
     private void handleCheckout(Room room) {
-        List<Booking> bookings = FileHandler.loadBookings();
-        Booking activeBooking = bookings.stream()
-            .filter(booking -> room.getRoomNumber().equals(booking.getRoomNumber()) && "Active".equalsIgnoreCase(booking.getStatus()))
-            .findFirst()
-            .orElse(null);
+        Booking activeBooking = HotelService.findActiveBookingForRoom(room.getRoomNumber());
 
         if (activeBooking == null) {
             showStatus("No active booking found for room " + room.getRoomNumber() + ".", false);
             return;
         }
-
-        LocalDate checkInDate = LocalDate.parse(activeBooking.getCheckInDate());
-        LocalDate checkOutDate = LocalDate.parse(activeBooking.getCheckOutDate());
-        long daysStayed = ChronoUnit.DAYS.between(checkInDate, checkOutDate);
-        if (daysStayed <= 0) {
-            daysStayed = 1;
-        }
-
-        double roomCharges = room.getPricePerDay() * daysStayed;
+        double roomCharges = activeBooking.getTotalAmount();
         double foodCharges = HotelService.getFoodTotalForRoom(room.getRoomNumber());
-        double totalAmount = roomCharges + foodCharges;
+        Bill bill = HotelService.checkoutRoom(room.getRoomNumber());
+
+        if (bill == null) {
+            showStatus("Checkout could not be completed for room " + room.getRoomNumber() + ".", false);
+            return;
+        }
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Checkout Successful");
@@ -171,40 +161,9 @@ public class RoomController implements Initializable {
             "Stay: " + activeBooking.getCheckInDate() + " to " + activeBooking.getCheckOutDate() + "\n" +
             "Room Charges: Rs " + String.format("%.2f", roomCharges) + "\n" +
             "Room Service: Rs " + String.format("%.2f", foodCharges) + "\n" +
-            "Total Bill: Rs " + String.format("%.2f", totalAmount)
+            "Total Bill: Rs " + String.format("%.2f", bill.getTotalAmount())
         );
         alert.showAndWait();
-
-        activeBooking.setStatus("Completed");
-        FileHandler.saveBookings(bookings);
-
-        List<Bill> bills = FileHandler.loadBills();
-        bills.add(new Bill(
-            "BILL-" + activeBooking.getBookingId(),
-            activeBooking.getCustomerName(),
-            activeBooking.getContactNumber(),
-            room.getRoomNumber(),
-            room.getType(),
-            room.getPricePerDay(),
-            activeBooking.getCheckInDate(),
-            activeBooking.getCheckOutDate(),
-            totalAmount
-        ));
-        FileHandler.saveBills(bills);
-
-        List<Room> rooms = FileHandler.loadRooms();
-        rooms.stream()
-            .filter(item -> item.getRoomNumber().equals(room.getRoomNumber()))
-            .findFirst()
-            .ifPresent(item -> item.setAvailable(true));
-        FileHandler.saveRooms(rooms);
-
-        List<Customer> customers = FileHandler.loadCustomers();
-        customers.stream()
-            .filter(customer -> room.getRoomNumber().equals(customer.getRoomNumber()))
-            .findFirst()
-            .ifPresent(customer -> customer.setRoomNumber(""));
-        FileHandler.saveCustomers(customers);
 
         loadRooms();
         showStatus("Room " + room.getRoomNumber() + " checked out successfully.", true);
