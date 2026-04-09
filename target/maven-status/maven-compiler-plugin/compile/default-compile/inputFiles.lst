@@ -1,6 +1,7 @@
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\controller\DashboardController.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\Booking.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\Bill.java
+C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\FeedbackEntry.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\controller\RoomController.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\Customer.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\UserSession.java
@@ -14,6 +15,7 @@ C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\Launcher.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\ServiceTask.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\utils\Validator.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\controller\LoginChoiceController.java
+C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\controller\FeedbackController.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\controller\AdminLoginController.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\model\DashboardRow.java
 C:\Users\Kavy Khilrani\Desktop\CODES\osdl\src\main\java\com\hotel\controller\BookingController.java

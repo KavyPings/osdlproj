@@ -199,6 +199,7 @@
 
 .form-input,
 .form-combo,
+.form-textarea,
 .spinner,
 .date-picker {
     -fx-background-color: rgba(255, 255, 255, 0.96);
@@ -210,10 +211,16 @@
 
 .form-input:focused,
 .form-combo:focused,
+.form-textarea:focused,
 .date-picker:focused,
 .spinner:focused {
     -fx-border-color: #e77e52;
     -fx-effect: dropshadow(gaussian, rgba(231, 126, 82, 0.18), 12, 0, 0, 0);
+}
+
+.form-textarea .content {
+    -fx-background-color: rgba(255, 255, 255, 0.96);
+    -fx-background-radius: 13;
 }
 
 .styled-table {

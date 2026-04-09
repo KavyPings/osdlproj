@@ -32,6 +32,7 @@
                         <Button fx:id="btnRooms" text="Rooms" maxWidth="Infinity" styleClass="nav-button" onAction="#showRooms"/>
                         <Button fx:id="btnHousekeeping" text="Housekeeping" maxWidth="Infinity" styleClass="nav-button" onAction="#showHousekeeping"/>
                         <Button fx:id="btnRoomService" text="Room Service" maxWidth="Infinity" styleClass="nav-button" onAction="#showRoomService"/>
+                        <Button fx:id="btnFeedback" text="Feedback" maxWidth="Infinity" styleClass="nav-button" onAction="#showFeedback"/>
                     </VBox>
 
                     <Region VBox.vgrow="ALWAYS"/>

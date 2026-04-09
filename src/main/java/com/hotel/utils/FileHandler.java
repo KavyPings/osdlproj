@@ -3,6 +3,7 @@ package com.hotel.utils;
 import com.hotel.model.Bill;
 import com.hotel.model.Booking;
 import com.hotel.model.Customer;
+import com.hotel.model.FeedbackEntry;
 import com.hotel.model.FoodOrder;
 import com.hotel.model.MenuItem;
 import com.hotel.model.Room;
@@ -30,6 +31,7 @@ public class FileHandler {
     private static final String TASKS_FILE = DATA_DIR + "/housekeeping.csv";
     private static final String MENU_FILE = DATA_DIR + "/menu.csv";
     private static final String ORDERS_FILE = DATA_DIR + "/food_orders.csv";
+    private static final String FEEDBACK_FILE = DATA_DIR + "/feedback.csv";
 
     public static void initialize() {
         try {
@@ -43,6 +45,7 @@ public class FileHandler {
             createIfAbsent(TASKS_FILE);
             createIfAbsent(MENU_FILE);
             createIfAbsent(ORDERS_FILE);
+            createIfAbsent(FEEDBACK_FILE);
 
             if (!roomsExisted || loadRooms().isEmpty()) {
                 seedDummyData();
@@ -233,6 +236,25 @@ public class FileHandler {
             lines.add(order.toCSV());
         }
         writeLines(ORDERS_FILE, lines);
+    }
+
+    public static List<FeedbackEntry> loadFeedbackEntries() {
+        List<FeedbackEntry> feedbackEntries = new ArrayList<>();
+        for (String line : readLines(FEEDBACK_FILE)) {
+            FeedbackEntry feedbackEntry = FeedbackEntry.fromCSV(line);
+            if (feedbackEntry != null) {
+                feedbackEntries.add(feedbackEntry);
+            }
+        }
+        return feedbackEntries;
+    }
+
+    public static void saveFeedbackEntries(List<FeedbackEntry> feedbackEntries) {
+        List<String> lines = new ArrayList<>();
+        for (FeedbackEntry feedbackEntry : feedbackEntries) {
+            lines.add(feedbackEntry.toCSV());
+        }
+        writeLines(FEEDBACK_FILE, lines);
     }
 
     private static List<String> readLines(String filePath) {

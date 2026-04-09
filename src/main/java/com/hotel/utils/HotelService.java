@@ -3,6 +3,7 @@ package com.hotel.utils;
 import com.hotel.model.Bill;
 import com.hotel.model.Booking;
 import com.hotel.model.Customer;
+import com.hotel.model.FeedbackEntry;
 import com.hotel.model.FoodOrder;
 import com.hotel.model.Room;
 import com.hotel.model.ServiceTask;
@@ -110,6 +111,21 @@ public final class HotelService {
         return FileHandler.loadFoodOrders().stream()
             .filter(order -> roomNumber.equals(order.getRoomNumber()))
             .sorted(Comparator.comparing(FoodOrder::getTimestamp).reversed())
+            .collect(Collectors.toList());
+    }
+
+    public static List<FeedbackEntry> getFeedbackSorted() {
+        return FileHandler.loadFeedbackEntries().stream()
+            .sorted(Comparator.comparing(FeedbackEntry::getSubmittedAt).reversed())
+            .collect(Collectors.toList());
+    }
+
+    public static List<FeedbackEntry> getFeedbackForCustomer(String username) {
+        if (!Validator.isNonEmpty(username)) {
+            return Collections.emptyList();
+        }
+        return getFeedbackSorted().stream()
+            .filter(entry -> username.equalsIgnoreCase(entry.getCustomerUsername()))
             .collect(Collectors.toList());
     }
 
