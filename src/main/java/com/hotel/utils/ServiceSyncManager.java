@@ -73,7 +73,10 @@ public final class ServiceSyncManager {
                     return null;
                 }
                 LocalDateTime now = LocalDateTime.now();
-                long duration = current.getDurationSeconds() > 0 ? current.getDurationSeconds() : defaultHousekeepingDuration(current.getTaskType());
+                long demoDuration = defaultHousekeepingDuration(current.getTaskType());
+                long duration = current.getDurationSeconds() > 0
+                    ? Math.min(current.getDurationSeconds(), demoDuration)
+                    : demoDuration;
                 current.setDurationSeconds(duration);
                 current.setStatus("Running");
                 current.setStage("Assigned");
@@ -119,7 +122,10 @@ public final class ServiceSyncManager {
                     return null;
                 }
                 LocalDateTime now = LocalDateTime.now();
-                long duration = current.getDurationSeconds() > 0 ? current.getDurationSeconds() : defaultFoodDuration(current);
+                long demoDuration = defaultFoodDuration(current);
+                long duration = current.getDurationSeconds() > 0
+                    ? Math.min(current.getDurationSeconds(), demoDuration)
+                    : demoDuration;
                 current.setDurationSeconds(duration);
                 current.setStatus("Running");
                 current.setStage("Preparing");
@@ -188,16 +194,16 @@ public final class ServiceSyncManager {
 
     private long defaultHousekeepingDuration(String taskType) {
         if ("Maintenance".equalsIgnoreCase(taskType)) {
-            return 8L;
+            return 7L;
         }
         if ("Linen Change".equalsIgnoreCase(taskType)) {
             return 6L;
         }
-        return 5L;
+        return 6L;
     }
 
     private long defaultFoodDuration(FoodOrder order) {
-        return Math.max(5L, 4L + (long) order.getQuantity() * 2L);
+        return 6L;
     }
 
     private void sleepSeconds(long seconds) {
