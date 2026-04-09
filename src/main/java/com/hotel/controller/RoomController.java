@@ -10,7 +10,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -145,8 +144,6 @@ public class RoomController implements Initializable {
             showStatus("No active booking found for room " + room.getRoomNumber() + ".", false);
             return;
         }
-        double roomCharges = activeBooking.getTotalAmount();
-        double foodCharges = HotelService.getFoodTotalForRoom(room.getRoomNumber());
         Bill bill = HotelService.checkoutRoom(room.getRoomNumber());
 
         if (bill == null) {
@@ -154,16 +151,7 @@ public class RoomController implements Initializable {
             return;
         }
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Checkout Successful");
-        alert.setHeaderText(activeBooking.getCustomerName() + " - Room " + room.getRoomNumber());
-        alert.setContentText(
-            "Stay: " + activeBooking.getCheckInDate() + " to " + activeBooking.getCheckOutDate() + "\n" +
-            "Room Charges: Rs " + String.format("%.2f", roomCharges) + "\n" +
-            "Room Service: Rs " + String.format("%.2f", foodCharges) + "\n" +
-            "Total Bill: Rs " + String.format("%.2f", bill.getTotalAmount())
-        );
-        alert.showAndWait();
+        HotelService.showBillDialog(bill, "Checkout Successful", activeBooking.getCustomerName() + " - Room " + room.getRoomNumber());
 
         loadRooms();
         showStatus("Room " + room.getRoomNumber() + " checked out successfully.", true);

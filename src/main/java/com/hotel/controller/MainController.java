@@ -34,6 +34,7 @@ public class MainController implements Initializable {
     @FXML private Button btnHousekeeping;
     @FXML private Button btnRoomService;
     @FXML private Button btnFeedback;
+    @FXML private Button btnBills;
 
     private final UserSession session = UserSession.getInstance();
     private final List<Button> navButtons = new ArrayList<>();
@@ -48,6 +49,7 @@ public class MainController implements Initializable {
         navButtons.add(btnHousekeeping);
         navButtons.add(btnRoomService);
         navButtons.add(btnFeedback);
+        navButtons.add(btnBills);
 
         if (!session.isLoggedIn()) {
             AppNavigator.showLoginChoice();
@@ -96,6 +98,13 @@ public class MainController implements Initializable {
     }
 
     @FXML
+    private void showBills() {
+        if (session.isAdmin()) {
+            loadScreen("Bills.fxml", btnBills);
+        }
+    }
+
+    @FXML
     private void logout() {
         session.logout();
         AppNavigator.showLoginChoice();
@@ -107,7 +116,7 @@ public class MainController implements Initializable {
             lblSidebarSubtitle.setText("Admin console for bookings, rooms and live logs");
             lblUserName.setText(session.getFullName());
             lblUserRole.setText("Administrator");
-            configureVisibility(true, true, true, true, true, true);
+            configureVisibility(true, true, true, true, true, true, true);
             btnBookings.setText("Bookings");
             loadScreen("Dashboard.fxml", btnDashboard);
             return;
@@ -135,22 +144,23 @@ public class MainController implements Initializable {
         lblUserRole.setText(customerHasActiveBooking ? "Checked In" : "Awaiting Booking");
 
         if (customerHasActiveBooking) {
-            configureVisibility(true, false, false, true, true, true);
+            configureVisibility(true, false, false, true, true, true, false);
             loadScreen("Dashboard.fxml", btnDashboard);
         } else {
-            configureVisibility(false, true, false, false, false, false);
+            configureVisibility(false, true, false, false, false, false, false);
             btnBookings.setText("Book Room");
             loadScreen("Booking.fxml", btnBookings);
         }
     }
 
-    private void configureVisibility(boolean dashboard, boolean bookings, boolean rooms, boolean housekeeping, boolean roomService, boolean feedback) {
+    private void configureVisibility(boolean dashboard, boolean bookings, boolean rooms, boolean housekeeping, boolean roomService, boolean feedback, boolean bills) {
         setButtonVisible(btnDashboard, dashboard);
         setButtonVisible(btnBookings, bookings);
         setButtonVisible(btnRooms, rooms);
         setButtonVisible(btnHousekeeping, housekeeping);
         setButtonVisible(btnRoomService, roomService);
         setButtonVisible(btnFeedback, feedback);
+        setButtonVisible(btnBills, bills);
     }
 
     private void setButtonVisible(Button button, boolean visible) {

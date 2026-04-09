@@ -9,13 +9,18 @@ import com.hotel.model.Room;
 import com.hotel.model.ServiceTask;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextArea;
 
 public final class HotelService {
 
@@ -97,7 +102,11 @@ public final class HotelService {
     public static double getCurrentTotalForRoom(String roomNumber) {
         Booking booking = findActiveBookingForRoom(roomNumber);
         double roomTotal = booking == null ? 0.0 : booking.getTotalAmount();
-        return roomTotal + getFoodTotalForRoom(roomNumber);
+        Customer customer = findCustomerByRoom(roomNumber);
+        double foodTotal = customer == null || booking == null
+            ? 0.0
+            : getFoodOrdersForBooking(booking, customer.getUsername()).stream().mapToDouble(FoodOrder::getTotalPrice).sum();
+        return roomTotal + foodTotal;
     }
 
     public static List<ServiceTask> getHousekeepingForRoom(String roomNumber) {
@@ -110,6 +119,19 @@ public final class HotelService {
     public static List<FoodOrder> getFoodOrdersForRoom(String roomNumber) {
         return FileHandler.loadFoodOrders().stream()
             .filter(order -> roomNumber.equals(order.getRoomNumber()))
+            .sorted(Comparator.comparing(FoodOrder::getTimestamp).reversed())
+            .collect(Collectors.toList());
+    }
+
+    public static List<FoodOrder> getFoodOrdersForStay(String username, String roomNumber) {
+        if (!Validator.isNonEmpty(username) || !Validator.isNonEmpty(roomNumber)) {
+            return Collections.emptyList();
+        }
+        Booking booking = findActiveBookingForRoom(roomNumber);
+        if (booking == null) {
+            return Collections.emptyList();
+        }
+        return getFoodOrdersForBooking(booking, username).stream()
             .sorted(Comparator.comparing(FoodOrder::getTimestamp).reversed())
             .collect(Collectors.toList());
     }
@@ -127,6 +149,21 @@ public final class HotelService {
         return getFeedbackSorted().stream()
             .filter(entry -> username.equalsIgnoreCase(entry.getCustomerUsername()))
             .collect(Collectors.toList());
+    }
+
+    public static List<Bill> getBillsSorted() {
+        return FileHandler.loadBills().stream()
+            .sorted(Comparator.comparing(Bill::getBillId).reversed())
+            .collect(Collectors.toList());
+    }
+
+    public static Optional<Bill> findBillByBookingId(String bookingId) {
+        if (!Validator.isNonEmpty(bookingId)) {
+            return Optional.empty();
+        }
+        return FileHandler.loadBills().stream()
+            .filter(bill -> bookingId.equalsIgnoreCase(bill.getBookingId()))
+            .findFirst();
     }
 
     public static boolean isRoomOnDnd(String roomNumber) {
@@ -197,9 +234,12 @@ public final class HotelService {
             return null;
         }
 
+        Customer currentCustomer = findCustomerByRoom(roomNumber);
         double roomCharges = activeBooking.getTotalAmount();
-        double foodCharges = getFoodTotalForRoom(roomNumber);
+        List<FoodOrder> billedOrders = getFoodOrdersForBooking(activeBooking, currentCustomer == null ? null : currentCustomer.getUsername());
+        double foodCharges = billedOrders.stream().mapToDouble(FoodOrder::getTotalPrice).sum();
         double totalAmount = roomCharges + foodCharges;
+        String roomServiceDetails = buildRoomServiceBreakdown(billedOrders);
 
         List<Booking> bookings = FileHandler.loadBookings();
         bookings.stream()
@@ -211,6 +251,7 @@ public final class HotelService {
         List<Bill> bills = FileHandler.loadBills();
         bills.add(new Bill(
             "BILL-" + activeBooking.getBookingId(),
+            activeBooking.getBookingId(),
             activeBooking.getCustomerName(),
             activeBooking.getContactNumber(),
             room.getRoomNumber(),
@@ -218,7 +259,10 @@ public final class HotelService {
             room.getPricePerDay(),
             activeBooking.getCheckInDate(),
             activeBooking.getCheckOutDate(),
-            totalAmount
+            roomCharges,
+            foodCharges,
+            totalAmount,
+            roomServiceDetails
         ));
         FileHandler.saveBills(bills);
 
@@ -239,6 +283,49 @@ public final class HotelService {
         FileHandler.saveCustomers(customers);
 
         return bills.get(bills.size() - 1);
+    }
+
+    public static String buildBillBreakdown(Bill bill) {
+        long nights = calculateStayNights(bill.getCheckInDate(), bill.getCheckOutDate());
+        StringBuilder builder = new StringBuilder();
+        builder.append("Bill ID: ").append(valueOrFallback(bill.getBillId(), "--")).append('\n');
+        if (Validator.isNonEmpty(bill.getBookingId())) {
+            builder.append("Booking ID: ").append(bill.getBookingId()).append('\n');
+        }
+        builder.append("Customer: ").append(valueOrFallback(bill.getCustomerName(), "--")).append('\n');
+        builder.append("Contact: ").append(valueOrFallback(bill.getContactNumber(), "--")).append('\n');
+        builder.append("Room: ").append(valueOrFallback(bill.getRoomNumber(), "--"))
+            .append(" (").append(valueOrFallback(bill.getRoomType(), "--")).append(")").append('\n');
+        builder.append("Stay: ").append(valueOrFallback(bill.getCheckInDate(), "--"))
+            .append(" to ").append(valueOrFallback(bill.getCheckOutDate(), "--")).append('\n');
+        builder.append("Nights: ").append(nights).append('\n');
+        builder.append("Rate / Day: ").append(currency(bill.getPricePerDay())).append('\n');
+        builder.append('\n');
+        builder.append("Room Charges: ").append(currency(bill.getRoomCharges())).append('\n');
+        builder.append("Room Service Charges: ").append(currency(bill.getFoodCharges())).append('\n');
+        builder.append("Total Amount: ").append(currency(bill.getTotalAmount())).append('\n');
+        builder.append('\n');
+        builder.append("Room Service Details").append('\n');
+        builder.append(valueOrFallback(bill.getRoomServiceDetails(), "No room service orders billed."));
+        return builder.toString();
+    }
+
+    public static void showBillDialog(Bill bill, String title, String header) {
+        if (bill == null) {
+            return;
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+
+        TextArea textArea = new TextArea(buildBillBreakdown(bill));
+        textArea.setEditable(false);
+        textArea.setWrapText(true);
+        textArea.setPrefWidth(560);
+        textArea.setPrefHeight(420);
+        alert.getDialogPane().setContent(textArea);
+        alert.getDialogPane().setExpandableContent(null);
+        alert.showAndWait();
     }
 
     public static String formatTimestamp(String value) {
@@ -273,5 +360,69 @@ public final class HotelService {
         } catch (DateTimeParseException ex) {
             return null;
         }
+    }
+
+    private static List<FoodOrder> getFoodOrdersForBooking(Booking booking, String customerUsername) {
+        if (booking == null || !Validator.isNonEmpty(booking.getRoomNumber())) {
+            return Collections.emptyList();
+        }
+        LocalDate checkIn = parseDate(booking.getCheckInDate());
+        LocalDate checkOut = parseDate(booking.getCheckOutDate());
+        LocalDateTime checkoutBoundary = checkOut == null ? null : checkOut.plusDays(1).atStartOfDay();
+        return FileHandler.loadFoodOrders().stream()
+            .filter(order -> booking.getRoomNumber().equals(order.getRoomNumber()))
+            .filter(order -> !Validator.isNonEmpty(customerUsername) || customerUsername.equalsIgnoreCase(order.getCustomerUsername()))
+            .filter(order -> {
+                LocalDateTime orderedAt = parseDateTime(order.getTimestamp());
+                if (orderedAt == null) {
+                    return true;
+                }
+                if (checkIn != null && orderedAt.toLocalDate().isBefore(checkIn)) {
+                    return false;
+                }
+                return checkoutBoundary == null || orderedAt.isBefore(checkoutBoundary);
+            })
+            .sorted(Comparator.comparing(FoodOrder::getTimestamp))
+            .collect(Collectors.toList());
+    }
+
+    private static String buildRoomServiceBreakdown(List<FoodOrder> orders) {
+        if (orders == null || orders.isEmpty()) {
+            return "No room service orders billed.";
+        }
+        return orders.stream()
+            .map(order -> "- " + order.getItemName() + " x" + order.getQuantity()
+                + " @ " + currency(order.getPrice())
+                + " = " + currency(order.getTotalPrice())
+                + " [" + formatTimestamp(order.getTimestamp()) + "]")
+            .collect(Collectors.joining("\n"));
+    }
+
+    private static long calculateStayNights(String checkInDate, String checkOutDate) {
+        LocalDate checkIn = parseDate(checkInDate);
+        LocalDate checkOut = parseDate(checkOutDate);
+        if (checkIn == null || checkOut == null || !checkOut.isAfter(checkIn)) {
+            return 1L;
+        }
+        return java.time.temporal.ChronoUnit.DAYS.between(checkIn, checkOut);
+    }
+
+    private static LocalDate parseDate(String value) {
+        if (!Validator.isNonEmpty(value)) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(value);
+        } catch (DateTimeParseException ex) {
+            return null;
+        }
+    }
+
+    private static String currency(double value) {
+        return "Rs " + String.format("%.2f", value);
+    }
+
+    private static String valueOrFallback(String value, String fallback) {
+        return Validator.isNonEmpty(value) ? value : fallback;
     }
 }

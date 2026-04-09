@@ -126,11 +126,7 @@ public class DashboardController implements Initializable {
         }
 
         session.setRoomNumber("");
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Checkout Successful");
-        alert.setHeaderText("You have checked out of room " + bill.getRoomNumber());
-        alert.setContentText("Final bill amount: Rs " + String.format("%.2f", bill.getTotalAmount()));
-        alert.showAndWait();
+        HotelService.showBillDialog(bill, "Checkout Successful", "You have checked out of room " + bill.getRoomNumber());
         AppNavigator.showMainShell();
     }
 
@@ -166,6 +162,16 @@ public class DashboardController implements Initializable {
         rsColStatus.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStatus()));
         rsColStage.setCellValueFactory(item -> new ReadOnlyStringWrapper(item.getValue().getStage()));
         rsColOrderedAt.setCellValueFactory(item -> new ReadOnlyStringWrapper(HotelService.formatTimestamp(item.getValue().getTimestamp())));
+
+        customerBookingTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                Booking selected = customerBookingTable.getSelectionModel().getSelectedItem();
+                if (selected != null && "Completed".equalsIgnoreCase(selected.getStatus())) {
+                    HotelService.findBillByBookingId(selected.getBookingId())
+                        .ifPresent(bill -> HotelService.showBillDialog(bill, "Bill Details", "Bill for room " + bill.getRoomNumber()));
+                }
+            }
+        });
     }
 
     private void loadAdminDashboard() {
@@ -223,7 +229,7 @@ public class DashboardController implements Initializable {
             customer == null ? session.getContactNumber() : customer.getContactNumber()
         );
         List<ServiceTask> tasks = booking == null ? List.of() : loadHousekeepingRows(booking.getRoomNumber());
-        List<FoodOrder> orders = booking == null ? List.of() : loadRoomServiceRows(booking.getRoomNumber());
+        List<FoodOrder> orders = booking == null ? List.of() : loadRoomServiceRows(session.getUsername(), booking.getRoomNumber());
         double totalCost = booking == null ? 0.0 : HotelService.getCurrentTotalForRoom(booking.getRoomNumber());
 
         lblPageTitle.setText("Customer Dashboard");
@@ -272,7 +278,7 @@ public class DashboardController implements Initializable {
         return HotelService.getHousekeepingForRoom(roomNumber);
     }
 
-    private List<FoodOrder> loadRoomServiceRows(String roomNumber) {
-        return HotelService.getFoodOrdersForRoom(roomNumber);
+    private List<FoodOrder> loadRoomServiceRows(String username, String roomNumber) {
+        return HotelService.getFoodOrdersForStay(username, roomNumber);
     }
 }

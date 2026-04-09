@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.BillsController"
+      styleClass="screen-container" spacing="22">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+
+    <VBox spacing="4">
+        <Label text="Bills" styleClass="page-title"/>
+        <Label text="Open any completed bill to view the full room and room service breakdown." styleClass="page-subtitle"/>
+    </VBox>
+
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Completed Bills" styleClass="section-title"/>
+        <TableView fx:id="billsTable" VBox.vgrow="ALWAYS" styleClass="styled-table">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colBillId" text="Bill ID" prefWidth="130"/>
+                <TableColumn fx:id="colBookingId" text="Booking ID" prefWidth="130"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                <TableColumn fx:id="colRoom" text="Room" prefWidth="80"/>
+                <TableColumn fx:id="colStay" text="Stay" prefWidth="180"/>
+                <TableColumn fx:id="colRoomCharges" text="Room Charges" prefWidth="120"/>
+                <TableColumn fx:id="colFoodCharges" text="Room Service" prefWidth="120"/>
+                <TableColumn fx:id="colTotal" text="Total" prefWidth="110"/>
+                <TableColumn fx:id="colAction" text="Details" prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="No bills are available yet." styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+        <Label fx:id="lblStatus" text="" wrapText="true"/>
+    </VBox>
+</VBox>

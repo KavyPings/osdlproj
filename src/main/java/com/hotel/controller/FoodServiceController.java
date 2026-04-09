@@ -132,7 +132,7 @@ public class FoodServiceController implements Initializable {
     private void loadOrders() {
         List<FoodOrder> loaded = session.isAdmin()
             ? FileHandler.loadFoodOrders()
-            : HotelService.getFoodOrdersForRoom(session.getRoomNumber());
+            : HotelService.getFoodOrdersForStay(session.getUsername(), session.getRoomNumber());
 
         loaded.sort(Comparator.comparing(FoodOrder::getTimestamp).reversed());
         orders.setAll(loaded);
